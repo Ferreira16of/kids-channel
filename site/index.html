@@ -9,6 +9,8 @@
 <meta property="og:title" content="Kids Channel — desenho o dia todo">
 <meta property="og:description" content="Desenhos ao vivo 24 horas nos canais oficiais do YouTube. Bluey, Pica-Pau, Ben 10, Gumball e mais.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='16' width='52' height='40' rx='9' fill='%23ffcf3f'/%3E%3Cpath d='M22 6l10 12M42 6L32 18' stroke='%2312284b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M27 27l16 9-16 9z' fill='%23ff5a5f'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,7 +164,19 @@
   .grade-cabeca{display:flex; align-items:baseline; gap:10px; margin:2px 2px 10px}
   .grade-cabeca h2{margin:0; font-size:26px; font-weight:800}
   .grade-cabeca span{font-weight:900; color:#5a6b8c; font-size:14px}
+  .busca{
+    width:100%; border:3px solid var(--ink); border-radius:999px; background:var(--paper);
+    padding:13px 20px; font:inherit; font-weight:900; font-size:17px; color:var(--ink);
+    box-shadow:0 4px 0 rgba(18,40,75,.9); margin-bottom:12px; outline:none;
+  }
+  .busca::placeholder{color:#8494b3}
+  .busca:focus{background:#fff3cf}
   .filtros{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  @media (max-width:560px){
+    .filtros{flex-wrap:nowrap; overflow-x:auto; padding-bottom:8px; scrollbar-width:none}
+    .filtros::-webkit-scrollbar{display:none}
+    .filtro{flex:none; padding:10px 18px; font-size:16px}
+  }
   .filtro{
     border:3px solid var(--ink); background:var(--paper); border-radius:999px;
     padding:7px 16px; font-weight:900; font-size:15px; box-shadow:0 4px 0 rgba(18,40,75,.9);
@@ -173,37 +187,37 @@
   .canais{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:stretch}
   .canal-card{
     position:relative; text-align:left; background:var(--paper);
-    border:3px solid var(--ink); border-radius:var(--radius); padding:14px;
+    border:3px solid var(--ink); border-radius:var(--radius); padding:0 0 12px;
     box-shadow:var(--shadow); transition:transform .12s; overflow:hidden; width:100%;
     display:flex; flex-direction:column; height:100%;
-  }
-  .canal-card::before{
-    content:""; position:absolute; inset:0 0 auto 0; height:10px; background:var(--cor,#ccc);
   }
   .canal-card:hover{transform:translateY(-3px) rotate(-.4deg)}
   .canal-card:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(18,40,75,.9)}
   .canal-card.selecionado{background:#fff3cf; outline:4px solid var(--cor,#ccc); outline-offset:-4px}
-  .canal-card .linha-topo{display:flex; align-items:flex-start; justify-content:space-between; margin-top:6px}
-  .canal-card img{
-    width:64px; height:64px; border-radius:50%; object-fit:cover;
-    border:3px solid var(--ink); background:#fff;
-  }
+  .canal-card .foto{position:relative; aspect-ratio:16/9; background:var(--cor,#ccc)}
+  .canal-card .foto img{width:100%; height:100%; object-fit:cover; display:block}
   .canal-card .num{
-    font-family:"Baloo 2"; font-weight:800; font-size:26px; color:#fff;
-    background:var(--cor,#888); border:3px solid var(--ink); border-radius:14px;
-    min-width:52px; text-align:center; padding:1px 6px; line-height:1.15;
+    position:absolute; top:8px; left:8px;
+    font-family:"Baloo 2"; font-weight:800; font-size:22px; color:#fff;
+    background:var(--cor,#888); border:3px solid var(--ink); border-radius:13px;
+    min-width:46px; text-align:center; padding:0 6px; line-height:1.2;
   }
+  .canal-card .selo-vivo{
+    position:absolute; bottom:8px; left:8px; display:flex; align-items:center; gap:6px;
+    background:rgba(18,40,75,.88); color:#fff; font-size:12.5px; font-weight:900;
+    padding:4px 11px; border-radius:999px;
+  }
+  .canal-card .selo-vivo.dormindo{background:rgba(90,107,140,.9)}
   .canal-card h3{
-    margin:10px 0 2px; font-family:"Baloo 2"; font-weight:800;
-    font-size:20px; line-height:1.12; min-height:2.24em;
+    margin:10px 12px 0; font-family:"Baloo 2"; font-weight:800;
+    font-size:21px; line-height:1.12;
   }
-  .canal-card .nome-canal{font-size:13.5px; font-weight:800; color:#5a6b8c; line-height:1.25; min-height:2.5em}
-  .canal-card .estado{margin-top:auto; padding-top:10px; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:900}
+  .canal-card .nome-canal{margin:2px 12px 0; font-size:13.5px; font-weight:800; color:#5a6b8c; line-height:1.25}
   .estado .dot{width:10px; height:10px; border-radius:50%; background:var(--coral); flex:none; animation:pulsa 1.4s infinite}
   .estado.dormindo{color:#8494b3}
   .estado.dormindo .dot{background:#b9c4da; animation:none}
   .canal-card .estrela{
-    position:absolute; top:38px; right:12px; font-size:19px; line-height:1;
+    position:absolute; top:8px; right:10px; z-index:2; font-size:24px; line-height:1;
     color:var(--sun); text-shadow:0 1px 0 var(--ink), 0 0 2px var(--ink);
   }
   .vazio{
@@ -238,7 +252,7 @@
 
   @media (max-width:1020px){
     main{grid-template-columns:1fr}
-    .palco{position:static}
+    .palco{position:sticky; top:8px; z-index:20}
     .canais{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
   }
   @media (max-width:560px){
@@ -252,9 +266,8 @@
     .btn-controle{width:48px; height:48px}
     .dica-teclas{display:none}
     .canais{grid-template-columns:1fr 1fr; gap:11px}
-    .canal-card{padding:12px}
-    .canal-card img{width:54px; height:54px}
-    .canal-card h3{font-size:18px}
+    .canal-card h3{font-size:18px; margin:8px 10px 0}
+    .canal-card .nome-canal{margin:2px 10px 0}
     footer{padding:20px 16px 34px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -333,6 +346,7 @@
       <h2>Todos os canais</h2>
       <span id="grade-resumo"></span>
     </div>
+    <input class="busca" id="busca" type="search" placeholder="Procurar desenho" aria-label="Procurar desenho">
     <div class="filtros" id="filtros" role="group" aria-label="Filtrar canais"></div>
     <div class="canais" id="canais"></div>
   </section>
@@ -348,39 +362,48 @@ const CANAIS = [
   {n:1,  nome:"Os Jovens Titãs em Ação", canal:"Cartoon Network Brasil", handle:"BRCartoonNetworkvideos",
    channelId:"UC1toK6UDXwreacdepXYcyqA", videoId:"dSr19uee_Vk", cor:"#ff5a5f", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/hhI9d6V_KqaHujzYgVGIVIuYbnaJaLlXpgeHpzS6gdYn_Ztn3bPl5ZDnZYy0cyWbF58OOdiG=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Robin, Estelar, Mutano, Ravena e Ciborgue aprontando sem parar"},
+   passando:"Robin, Estelar, Mutano, Ravena e Ciborgue aprontando sem parar",
+   foto:"https://i.ytimg.com/vi/dSr19uee_Vk/hqdefault.jpg"},
   {n:2,  nome:"Ben 10", canal:"Ben 10 Brasil", handle:"Ben10Brasil",
    channelId:"UCL2n7VnndYlbq6wiz6bxl0Q", cor:"#22b573", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_l6fURr3NHoDdYPttoaYeFyzNQDMdA0T9lsdr38xu9IuV0=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Aventuras sem fim com o Omnitrix"},
+   passando:"Aventuras sem fim com o Omnitrix",
+   foto:"https://i.ytimg.com/vi/DpKbQp0gAJ0/hqdefault.jpg"},
   {n:3,  nome:"Ursos sem Curso", canal:"Ursos sem Curso", handle:"UrsossemCursobr",
    channelId:"UCY0GuWLnEfjbdtYx5gZ8i0A", videoId:"2HL_XTiu_lQ", cor:"#b07a45", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_nKOoPFXVL-MBhJGtWTw6J_ORPm0XgN_Iaal0_G39aIWA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Pardo, Panda e Polar tentando se enturmar na cidade"},
+   passando:"Pardo, Panda e Polar tentando se enturmar na cidade",
+   foto:"https://i.ytimg.com/vi/2HL_XTiu_lQ/hqdefault.jpg"},
   {n:4,  nome:"Hora de Aventura", canal:"Hora de Aventura Brasil", handle:"HoradeAventuraBrasil",
    channelId:"UCMHZYGeVSKFoN0b5nIBv0jQ", cor:"#4db6ff", cat:"aventura", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_mcZZ4yvXp_xx_dpUbGz9Z5szz8Yf-J3BzjxT9gauvRmQ=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Finn e Jake desbravando a Terra de Ooo"},
+   passando:"Finn e Jake desbravando a Terra de Ooo",
+   foto:"https://i.ytimg.com/vi/oCcA09Xod_s/hqdefault.jpg"},
   {n:5,  nome:"Clarêncio, o Otimista", canal:"Clarêncio Brasil", handle:"Clarenciobr",
    channelId:"UC4iLkp0FFDLiAnj_CJLGysQ", cor:"#ffb020", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/MWWjv9vef54oseJyvfgICNVYo5dJ9jcy-ey4U-PMFMCj61r77tfoMcfkJqfzqt5BVIRsfofzSQ=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Amigos, família e mil histórias pra contar"},
+   passando:"Amigos, família e mil histórias pra contar",
+   foto:"https://i.ytimg.com/vi/CQlaB616XZE/hqdefault.jpg"},
   {n:6,  nome:"As Meninas Superpoderosas", canal:"As Meninas Superpoderosas", handle:"AsMeninasSuperpoderosasBR",
    channelId:"UCnB03VWWHmgG0SZJ0LK0R6g", cor:"#ff7ac6", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_kqpdf3OfJefCyU50NcXRSr7XPdN6imqSF83vPbbWq4cBA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Florzinha, Lindinha e Docinho salvando Townsville"},
+   passando:"Florzinha, Lindinha e Docinho salvando Townsville",
+   foto:"https://i.ytimg.com/vi/WPtb_aWJYrE/hqdefault.jpg"},
   {n:7,  nome:"Steven Universo", canal:"Steven Universo Brasil", handle:"stevenuniversobr",
    channelId:"UC3IIbdGzO_8TqqNDzUR-gBg", cor:"#ff8fab", cat:"aventura", aoVivo:true,
    avatar:"https://yt3.ggpht.com/FF24rmSiihp9aoA-icMG1QLukGooGSZ8q3pW4oc9aG1gimHH-0JGHxHjMLVpK04qYhtehLKFTMA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"As Crystal Gems e o coração gigante do Steven"},
+   passando:"As Crystal Gems e o coração gigante do Steven",
+   foto:"https://i.ytimg.com/vi/cNGdonXHmT0/hqdefault.jpg"},
   {n:8,  nome:"O Incrível Mundo de Gumball", canal:"O Incrível Mundo de Gumball", handle:"oincrivelmundodegumball5598",
    channelId:"UC0CNGfg_nO5ZnmWwhyQvQLg", cor:"#12b5a5", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/CfIe4VyPBRqV5_Lt83ymyv7e02skZZ-uePwKlD1kiNCvT29l_u981ES7ly9UDwVfuGJCHtwXbQ=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Elmore em caos com Gumball, Darwin e os Watterson"},
+   passando:"Elmore em caos com Gumball, Darwin e os Watterson",
+   foto:"https://i.ytimg.com/vi/Q5ku5vmihQ0/hqdefault.jpg"},
   {n:9,  nome:"Pica-Pau", canal:"Pica-Pau em Português", handle:"PicaPau",
    channelId:"UCiFg-2CjsG_xcSsHNjDeLpw", videoId:"VtpjL-JTyxw", cor:"#e63946", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/rby8gYASTYExwD2aXrVSPHDtPwcWuYV2CTu4n3QvEns4zSko_kz-09xqfGa7mBW042h6mtALfw=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Maratona de episódios do pássaro mais maluco da TV"},
+   passando:"Maratona de episódios do pássaro mais maluco da TV",
+   foto:"https://i.ytimg.com/vi/VtpjL-JTyxw/hqdefault.jpg"},
   {n:10, nome:"Picolino", canal:"Pica-Pau em Português", handle:"PicaPau",
    channelId:"UCiFg-2CjsG_xcSsHNjDeLpw", videoId:"cDY37TwKT2I", cor:"#5ec8e6", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/rby8gYASTYExwD2aXrVSPHDtPwcWuYV2CTu4n3QvEns4zSko_kz-09xqfGa7mBW042h6mtALfw=s400-c-k-c0x00ffffff-no-rj",
@@ -392,43 +415,53 @@ const CANAIS = [
   {n:12, nome:"Miraculous Ladybug", canal:"Miraculous, As Aventuras de Ladybug", handle:"Miraculous_Ladybug_Brasil",
    channelId:"UCBDEu1tO_K4CpfHJqo6jxmQ", videoId:"6vafZK7uzCk", cor:"#d90429", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/_m7yfcKb9Flt5tw2RqLmEASH-WtUtQozOcxMNrPQF85PTyFnMCinyv4IVrMaGkHZR_BUQFUazw=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Marinette e Adrien protegendo Paris"},
+   passando:"Marinette e Adrien protegendo Paris",
+   foto:"https://i.ytimg.com/vi/6vafZK7uzCk/hqdefault.jpg"},
   {n:13, nome:"Masha e o Urso", canal:"TaDaBoom Português", handle:"TaDaBoomBRAZIL",
    channelId:"UCawMahIiRYOA8uzQMbDz5iQ", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/TyNqCnBLmBhrOCep-W4DjsEa9NZuXUzW7iVAXmpC4GZKxqlchfoVo_p7YBqSQP6Rw4ELNkmAxCo=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Todas as músicas e episódios da Masha e do Urso"},
+   passando:"Todas as músicas e episódios da Masha e do Urso",
+   foto:"https://i.ytimg.com/vi/jwBEnoD4aZI/hqdefault.jpg"},
   {n:14, nome:"Discovery Kids", canal:"Discovery Kids Brasil", handle:"DiscoveryKidsBR",
    channelId:"UCb7mSDa6UVj6ZEbvpd8_iyg", videoId:"VB3abqaeB2U", cor:"#7c5cff", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/6dvWnagW8wfXPkf6nHVrzb7LhmfgFxTCpdStYEM8Ko8Ru9tfZVYEuQCDOL5g6ZNIb4K68Y48lBk=s400-c-k-c0x00ffffff-no-rj",
-   passando:"O Show da Luna e a turma do Discovery Kids"},
+   passando:"O Show da Luna e a turma do Discovery Kids",
+   foto:"https://i.ytimg.com/vi/VB3abqaeB2U/hqdefault.jpg"},
   {n:15, nome:"Talking Tom", canal:"Talking Tom & Friends Brasil", handle:"TalkingFriendsBR",
    channelId:"UCY9xIaF8CIdS23e0W6nHAmg", cor:"#f4842c", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_l_aiJXSwOXFa1a21XKVo99RFT4XF5X00q5nv_TdV7zDaE=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Megamaratona de histórias engraçadas do Tom e amigos"},
+   passando:"Megamaratona de histórias engraçadas do Tom e amigos",
+   foto:"https://i.ytimg.com/vi/t4p8uMxhrzI/hqdefault.jpg"},
   {n:16, nome:"Pokémon", canal:"Pokémon TV oficial", handle:"OfficialPokémonTV",
    channelId:"UC8wrbl5viYtQmRUgdFdf4ew", videoId:"J9RPb7x8S1g", cor:"#ee1515", cat:"aventura", aoVivo:true,
    avatar:"https://yt3.ggpht.com/f3GfWO7zlgLpIQLl2G_ujSZGKz6cWKzpfk8FcnddFtj5iELA0jcqCyP2UpdmB5giwdzRaNz0Dg=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Episódios completos em português com Ash e Pikachu"},
+   passando:"Episódios completos em português com Ash e Pikachu",
+   foto:"https://i.ytimg.com/vi/JkpCIXhBQlE/hqdefault.jpg"},
   {n:17, nome:"Adult Swim", canal:"Adult Swim Brasil", handle:"AdultSwim_Brasil",
    channelId:"UC-3Yga21yZm0_XzXBCohgMQ", cor:"#111111", cat:"grandinhos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ocA0rORWm4a3rOZocvxBrtKZ9jFSfa88n2wqf-kKeMZt0oC1j0oCy-R7PRbbdOD8dRzhjnyjDQ=s400-c-k-c0x00ffffff-no-rj",
-   passando:"A faixa dos grandinhos, pra quando a criançada dorme"},
+   passando:"A faixa dos grandinhos, pra quando a criançada dorme",
+   foto:"https://i.ytimg.com/vi/gI3EnQNIE7E/hqdefault.jpg"},
   {n:18, nome:"Om Nom", canal:"Super Toons TV", handle:"supertoonstv-BR",
    channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"xL_rwZDRt78", cor:"#58b531", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s400-c-k-c0x00ffffff-no-rj",
-   passando:"As histórias do Om Nom, o monstrinho verde que só pensa em doce"},
+   passando:"As histórias do Om Nom, o monstrinho verde que só pensa em doce",
+   foto:"https://i.ytimg.com/vi/xL_rwZDRt78/hqdefault.jpg"},
   {n:19, nome:"Booba", canal:"Super Toons TV", handle:"supertoonstv-BR",
    channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"08Na2fwMq9w", cor:"#f2b705", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Booba explorando o mundo sem falar uma palavra"},
+   passando:"Booba explorando o mundo sem falar uma palavra",
+   foto:"https://i.ytimg.com/vi/08Na2fwMq9w/hqdefault.jpg"},
   {n:20, nome:"Leo e Tig", canal:"Super Toons TV", handle:"supertoonstv-BR",
    channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"zulcUzfANTo", cor:"#2a9d8f", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Aventuras na floresta com o leopardo Leo e a tigresa Tig"},
+   passando:"Aventuras na floresta com o leopardo Leo e a tigresa Tig",
+   foto:"https://i.ytimg.com/vi/zulcUzfANTo/hqdefault.jpg"},
   {n:21, nome:"Grizzy e os Lemmings", canal:"WildBrain Crianças", handle:"WildBrainCrianças",
    channelId:"UCKWGr9VyIYn_c6gXbYctH3w", videoId:"EUXy9OhPoRU", cor:"#8a5a2b", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/Ny_NwpbF-_rMj6cEE742oXV93kscSF5KLKRx5k95LTJZdgBEet3aZULUdYR41mWFW_ORutFzjs8=s400-c-k-c0x00ffffff-no-rj",
-   passando:"O urso Grizzy tentando ter sossego e os lemmings não deixando"},
+   passando:"O urso Grizzy tentando ter sossego e os lemmings não deixando",
+   foto:"https://i.ytimg.com/vi/EUXy9OhPoRU/hqdefault.jpg"},
   {n:22, nome:"Garfield", canal:"WildBrain Crianças", handle:"WildBrainCrianças",
    channelId:"UCKWGr9VyIYn_c6gXbYctH3w", videoId:"o_gom5ODHjs", cor:"#f4842c", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/Ny_NwpbF-_rMj6cEE742oXV93kscSF5KLKRx5k95LTJZdgBEet3aZULUdYR41mWFW_ORutFzjs8=s400-c-k-c0x00ffffff-no-rj",
@@ -436,31 +469,151 @@ const CANAIS = [
   {n:23, nome:"Ben e Holly", canal:"Ben e Holly em Português", handle:"BenEHollyPortugues",
    channelId:"UCtfoEVSgFIPPoUIwwT9t0pA", cor:"#e75480", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_n8eGua7nueAVCFZPnSnywnSTeJr87xZgNUTU2TNZ6Fcg=s400-c-k-c0x00ffffff-no-rj",
-   passando:"O Pequeno Reino, onde elfos e fadas moram no jardim"},
+   passando:"O Pequeno Reino, onde elfos e fadas moram no jardim",
+   foto:"https://i.ytimg.com/vi/aX6HhLDeU5c/hqdefault.jpg"},
   {n:24, nome:"Peppa Pig", canal:"Peppa Pig em Português", handle:"PeppaPigPortuguesOficial",
    channelId:"UCvD9GB-E4q_TuMpwUtFBhLA", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_lQqGLNYnTcjLsD-Hy0iXMofx095d2taGFBdsNEpQT4fjo=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Peppa, George e as primeiras aventuras da bebê Evie"},
+   passando:"Peppa, George e as primeiras aventuras da bebê Evie",
+   foto:"https://i.ytimg.com/vi/hzyaBKd5DR4/hqdefault.jpg"},
   {n:25, nome:"PJ Masks", canal:"PJ Masks em Português", handle:"PJMasksemPortugues",
    channelId:"UC6RA9q6uVGJpe4QcS3UmGmg", cor:"#2743c7", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/4mlmdRBHIp6eWsPEG_rWsY2mooBzJMt08Sk5kBXfWkCbBBVmk55jNxXCx7_KFyOW2ftM4hbYGw=s400-c-k-c0x00ffffff-no-rj",
-   passando:"De noite, Connor, Amaya e Greg viram heróis de pijama"},
+   passando:"De noite, Connor, Amaya e Greg viram heróis de pijama",
+   foto:"https://i.ytimg.com/vi/tYh7BFV5FAo/hqdefault.jpg"},
   {n:26, nome:"Luluzinha", canal:"Luluzinha, WildBrain", handle:"LuluzinhaWildbrain",
    channelId:"UCv9NGc0M31y3L6CdF8ASvdA", cor:"#d90429", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/dFdiBROwdkkFtELlvWH7sx5CYHvbenJQvAoG3fDOvfbidicV0wn3GRZJfvb7A_uZT5xYKGuMWiA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Episódios completos da Lulu e da turma dela"},
+   passando:"Episódios completos da Lulu e da turma dela",
+   foto:"https://i.ytimg.com/vi/UtWzsYWR9VY/hqdefault.jpg"},
   {n:27, nome:"44 Gatos", canal:"44 Gatos em Português", handle:"44GatosPT",
    channelId:"UCBBRfLViKkdj-9-se98oAaw", cor:"#ff9f1c", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/fvEkDSkRY3m2W6PEKeevsTFmS64YnAOfzWSwOljVPRTf3-ZUP55EKUfVV6R5QVeCECKw2q1vyA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Lampo, Milady, Almôndega e Pilou, a banda dos gatinhos"},
+   passando:"Lampo, Milady, Almôndega e Pilou, a banda dos gatinhos",
+   foto:"https://i.ytimg.com/vi/LwtUl6Sxxkc/hqdefault.jpg"},
   {n:28, nome:"Nick Jr.", canal:"Nick Jr. em Português", handle:"nickjrportugues",
    channelId:"UCxmK61Geo08axWQP_BPdvlw", cor:"#ff6700", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/xs_NHPdUbCntjif-I2CrITeu-voAwG3Gpn04MluTh3NlPBdNmvMUFq4_wzPU5jgYWNl_zK_OEA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"PAW Patrol e os desenhos dos pequeninos da Nick Jr."},
+   passando:"PAW Patrol e os desenhos dos pequeninos da Nick Jr.",
+   foto:"https://i.ytimg.com/vi/GyCOZAXXi4c/hqdefault.jpg"},
   {n:29, nome:"Pocoyo", canal:"Pocoyo Português Brasil", handle:"pocoyobrasil",
    channelId:"UCEnXFTwKRy4zSafAGPkooNA", videoId:"03ZNQ6ET_Bg", cor:"#29abe2", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/7OV-5xqFs1FgzoFR4SWwcfhaIMCe9rjjrv1ZIeiTILDTaIc_nQ1nvjAsnwGa-7hZXJd5pZexqgU=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Pocoyo, Pato, Elly e Loula brincando e aprendendo"}
+   passando:"Pocoyo, Pato, Elly e Loula brincando e aprendendo"},
+  {n:30, nome:"Léo, o Caminhão", canal:"Léo, o Caminhão", handle:"leothetruckinportuguese",
+   channelId:"UCGHwgdWN9WHAb9q83p-S8EQ", videoId:"ZH-kXULTkFQ", cor:"#f4842c", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/qi0Kc10nFyONJl0tLJh-B_45tRfzSwj1K1kUy797D7xHKlN3xTlIFAFpIc9ZzrREXd82FwsLYw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Léo e Leia montando carrinhos e aprendendo",
+   foto:"https://i.ytimg.com/vi/ZH-kXULTkFQ/hqdefault.jpg"},
+  {n:31, nome:"Bob Esponja", canal:"Nickelodeon em Português", handle:"nickelodeonemportugues",
+   channelId:"UCMryAHWeLf3TxDyDxSWs4AQ", videoId:"Mivk2p9LFEI", cor:"#f2b705", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/oMU9EoOcAe0J79jtuVLWXW2rPgUG0goCO6pKEa49eshyE6SftaMsdgPzVBsmf_2NU4GYWIldtw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Bob Esponja e Patrick aprontando na Fenda do Biquíni",
+   foto:"https://i.ytimg.com/vi/Mivk2p9LFEI/hqdefault.jpg"},
+  {n:32, nome:"Larva", canal:"Larva TUBA", handle:"larvatuba",
+   channelId:"UCph-WGR0oCbJDpaWmNHb5zg", videoId:"JjCCeChnuac", cor:"#ee1515", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/u8IfpHzST2vIF0_9gclpmO-vI1M_T6eUjixhoM_Cjuz6ON8dE9ZS1RIZlRmUI2M9reFKyurjrw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"As larvinhas famintas em confusão sem falar nada",
+   foto:"https://i.ytimg.com/vi/JjCCeChnuac/hqdefault.jpg"},
+  {n:33, nome:"Sunny Bunnies", canal:"Sunny Bunnies", handle:"sunnybunnies",
+   channelId:"UCHyeWVPbdJNWNxdlsKl3IYA", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/pCuFZ_58qlyBk10njauuZlILI9LY2c6hh_e10Wa-B00LE1Dr-W5kgCTFnk2QO4BxJsfh3G8cQw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Coelhinhos coloridos aprontando sem falar nada"},
+  {n:34, nome:"Morphle", canal:"Morphle em Português", handle:"morphlebrasil",
+   channelId:"UCx_FwaFL_n95xOF31LKS77A", cor:"#e75480", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/XfR6nPYM0czmgrEwtr6ialVkKew-7n3EZez_t1nOZsF0IG_HL7F66aSJtXfxhdzyLg_BDcz89A=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Morphle virando tudo que a Mila imagina"},
+  {n:35, nome:"Oggy e as Baratas", canal:"Oggy", handle:"oggy",
+   channelId:"UCNEKMkg_DG8eAyR1BNWsSvw", videoId:"RlF6ADwMu5M", cor:"#3a86ff", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/JDPwhh73GWjQDySQyOGgbF6xof2nf_5zJ3_djjI-kqcuqUiznHCElC5uB5l8xzvJg_u_QIWi=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Oggy tentando descansar e as baratas não deixando",
+   foto:"https://i.ytimg.com/vi/RlF6ADwMu5M/hqdefault.jpg"},
+  {n:36, nome:"Oddbods", canal:"Oddbods Brasil", handle:"oddbodsbrasil",
+   channelId:"UC_w1BVttp1X2wDJsm-xbnCA", videoId:"Rv_nwJQni4c", cor:"#ff5a5f", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/FtgxspP0T_rGG_yTAMVihMWJXEzS2rxwabDfbrUG_alMCzfmuks_HxNTVcpNTtPQPJe0kNpz=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Os Oddbods coloridos em confusão sem falar nada",
+   foto:"https://i.ytimg.com/vi/Rv_nwJQni4c/hqdefault.jpg"},
+  {n:37, nome:"Bebefinn", canal:"Bebefinn em Português", handle:"Bebefinn_Portuguese",
+   channelId:"UCGrXp5w0eRzF0Bv_-ROtN-g", cor:"#5ec8e6", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/4qWGcVZbhUhZAdL7BIecx_ir3-xHP-hP8MvaYh8UXXIsFp-6pMuyfO9rCKhC69QDkHp-L5KYXMk=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Músicas do Bebefinn e da família tubarão"},
+  {n:38, nome:"Pinkfong", canal:"Pinkfong, Bebê Tubarão", handle:"pinkfong_portuguese",
+   channelId:"UCVSfuiPlQKVGAYrMp4ToHtg", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/qj4GXhI15zoaapuz8BqCtylh0phc_UD0pOClEKjLsD7CTVXs_hypF7oakaLEDQu9cR7sogr6EEs=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Bebê Tubarão e as músicas do Pinkfong"},
+  {n:39, nome:"Patrulha Canina", canal:"Patrulha Canina Brasil", handle:"pawpatrolportuguesbrasil",
+   channelId:"UCgukxHgi0zZXBHhuzksN54A", cor:"#2a9d8f", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/nNvpJWWGDfca79LJ7EODGL6NfrD3hqOKepOd03zD_3pB1tE6Wkw8ofPoheBkzMqaUYVFuT7aV5U=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Ryder e os filhotes sempre prontos pra ajudar"},
+  {n:40, nome:"Baby Alive", canal:"Baby Alive em Português", handle:"babyaliveportugueseoficial",
+   channelId:"UCW5g4EWONTc1gtqN1K9hU4w", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/Pbe7d7pEz7gcBXUep7dO5RFyjwykmliRje-eVNSm4wThTM9mclM7YRgTqBy_muGoo7_dsYlD3w=s400-c-k-c0x00ffffff-no-rj",
+   passando:"As bonecas Baby Alive brincando o dia todo"},
+  {n:41, nome:"LooLoo Kids", canal:"LooLoo Kids Português", handle:"ZigaluZigalu",
+   channelId:"UCWurQSGgLBQU-Lgy4ilu5-g", videoId:"0qOKCQmL0NU", cor:"#7c5cff", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_ljAtY7Eq_qYn7Edz4IEjhgzzbvLCHh45R41DwyQvbujss=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Cantigas pra cantar e dançar junto",
+   foto:"https://i.ytimg.com/vi/0qOKCQmL0NU/hqdefault.jpg"},
+  {n:42, nome:"My Little Pony", canal:"My Little Pony Português", handle:"mylittleponyportuguesoficial",
+   channelId:"UCQEBSjJhfZKPrvsaNkBwxJw", videoId:"PNwhHFpDW0c", cor:"#c77dff", cat:"aventura", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/7Yc2gcXuOgn1p9twDiwglar0n0BSaGe-TZ9CbwHC4xtke1FP7zhc_S0Fk27QsZxkP47cw6Ni=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Twilight e as amigas em Equestria",
+   foto:"https://i.ytimg.com/vi/PNwhHFpDW0c/hqdefault.jpg"},
+  {n:43, nome:"Little Baby Bum", canal:"Little Baby Bum em Português", handle:"littlebabybumbrasil",
+   channelId:"UCbcL7DLAdd6beWdh2GAnqmA", videoId:"fGZPD4s_ceY", cor:"#58b531", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/SQuI1n5FMR95eJKgPhCyzg9SeBR9sHrk4tr0pcj3IC7J6I3Qt_U00G1apThyla2Jyoid0Jnx=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Músicas e o Buster pra criançada pequena",
+   foto:"https://i.ytimg.com/vi/fGZPD4s_ceY/hqdefault.jpg"},
+  {n:44, nome:"Boris e Rufus", canal:"Boris e Rufus", handle:"BoriseRufus",
+   channelId:"UCFXWDfk-1kzoaPvqvJYCNtA", videoId:"rjr8PhRfSFA", cor:"#b07a45", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/4qIIz38yeqcldziL9xDQmaDVE53WKyWkbhNGz8rJXGiroLPC_WRU8UyGLS_3XaEHFPhvIJ8Dqw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"O cachorro Boris e o furão Rufus aprontando",
+   foto:"https://i.ytimg.com/vi/rjr8PhRfSFA/hqdefault.jpg"},
+  {n:45, nome:"Transformers Rescue Bots", canal:"Transformers para Crianças", handle:"transformerscriancasoficial",
+   channelId:"UCnyDp6y5HPtp0jdgnDlmdAw", cor:"#ee1515", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ZI3aZf3I_UnvkWplyk_ZKclH6MinQgkZfgc6_LFxOykftmZABwcx-GX0Y-x7j9YZe21nZ6QZTQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Os Rescue Bots salvando o dia em Griffin Rock"},
+  {n:46, nome:"Octonautas", canal:"Octonautas", handle:"octonautas",
+   channelId:"UC32cSEc3pqI1D9Fs_C-UbGQ", videoId:"qN0Ch8ypmbA", cor:"#29abe2", cat:"aventura", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/pJxEGZU1dukmgnwfyDC1QV-4L1kpE4-XNpjJUKZf-C-g1eRnGC3KSzJmfNOKVJVdLAS7ArI_=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Capitão Barnacles e a turma explorando o mar",
+   foto:"https://i.ytimg.com/vi/qN0Ch8ypmbA/hqdefault.jpg"},
+  {n:47, nome:"Supa Strikas", canal:"Supa Strikas em Português", handle:"supastrikasbrasil",
+   channelId:"UCHbNGUI0CcKEra3FeM4en0A", videoId:"YBdHZK3o34o", cor:"#58b531", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_nzLGipjsKHMftVYEDE9AbMCa50y4YKbWCdy04TlRwd0Q=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Futebol com Shakes e o time Supa Strikas",
+   foto:"https://i.ytimg.com/vi/YBdHZK3o34o/hqdefault.jpg"},
+  {n:48, nome:"Looney Tunes", canal:"Warner Bros. Classics", handle:"warnerbrosclassics",
+   channelId:"UCU0rIMU3k_AsVA8d6N1B03w", videoId:"r8QXCywzVVI", cor:"#f2b705", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/JOvzkGdAPjs3wI_hSWNiqxywv7I9euiefaXDvDS_jC43bjB0_8DOf2Hq-KW_szFafB3134hl=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Pernalonga, Patolino e a turma clássica",
+   foto:"https://i.ytimg.com/vi/r8QXCywzVVI/hqdefault.jpg"},
+  {n:49, nome:"Tom e Jerry", canal:"Boomerang UK", handle:"boomeranguk",
+   channelId:"UCmst562fALOY2cKb4IFgqEg", videoId:"3GKlKy0Vilg", cor:"#8494b3", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_m1DN9gzRGZFKbJ7lTrRaPntkpo8B5byefszt90NApk9qQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Tom correndo atrás do Jerry sem falar nada",
+   foto:"https://i.ytimg.com/vi/3GKlKy0Vilg/hqdefault.jpg"},
+  {n:50, nome:"ARPO, o Robô", canal:"ARPO: The Robot", handle:"arpotherobot",
+   channelId:"UCrSx8rek9EuC3YGHvG8aalw", videoId:"zOSqzZMD4ag", cor:"#5ec8e6", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/3PEFpwjVGbdsCxNosTqeOQuwZiH-zyqRDg4YatyNXDjTU7ioZhmV2JXvj8E-X6ONUrqA9eMi=s400-c-k-c0x00ffffff-no-rj",
+   passando:"O robô babá ARPO cuidando do bebê Daniel",
+   foto:"https://i.ytimg.com/vi/zOSqzZMD4ag/hqdefault.jpg"},
+  {n:51, nome:"Simon's Cat", canal:"Simon's Cat Extra", handle:"simonscatextra",
+   channelId:"UCE3pZOwArJXDOQjcQsiQT_w", cor:"#12284b", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_mjmxMgLVIy5kwbtcstEOiUz6gC5NwBWx3T4WKHTAFtdAY=s400-c-k-c0x00ffffff-no-rj",
+   passando:"O gato do Simon pedindo comida sem falar nada"},
+  {n:52, nome:"Angry Birds", canal:"Angry Birds", handle:"angrybirds",
+   channelId:"UCYC2wjLop-S6Ld4raeoUVNA", cor:"#ee1515", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/bEPHEjqwTYIfyDvZ8WEP5pL3N_5Te_w505L1Ssj05BFsFpB0_7HwoV8Uba6ExYKbyaBQrVqGLg=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Os passarinhos bravos contra os porcos"},
+  {n:53, nome:"Popeye", canal:"Popeye and Friends", handle:"popeyeandfriendsofficial",
+   channelId:"UCqvXAiNyn8pd9SVPclWfJTg", cor:"#2a9d8f", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_lS_BCPGuxZz3gPn8U7SZhjlonQKaQjdBbKx-A6G1AVNQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Popeye, Olivia e o espinafre que dá força"},
+  {n:54, nome:"Giramille", canal:"Giramille", handle:"giramille",
+   channelId:"UCp4E15Xy3-dY94-L5pfU49Q", cor:"#ff9f1c", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/3n5Qh_f3FLN_Tbip0nBtQ9ywOMQiPN_Htt4jRJ6EWtJmtQnM_ohV-dmh-xeTEt5HMHl0P678mQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Cantigas e desenho musical da Giramille"}
 ];
 
 const FILTROS = [
@@ -495,7 +648,10 @@ function montaFiltros(){
     b.addEventListener("click", () => { filtroAtual = b.dataset.filtro; montaFiltros(); montaGrade(); }));
 }
 
+let buscaTexto = "";
+$("busca").addEventListener("input", (e) => { buscaTexto = e.target.value.trim().toLowerCase(); montaGrade(); });
 function visivel(c){
+  if (buscaTexto && !c.nome.toLowerCase().includes(buscaTexto)) return false;
   if (filtroAtual === "todos") return true;
   if (filtroAtual === "vivo") return c.aoVivo;
   if (filtroAtual === "favoritos") return favoritos.has(c.n);
@@ -508,17 +664,15 @@ function montaGrade(){
     <button class="canal-card${atual && atual.n===c.n ? " selecionado":""}" style="--cor:${c.cor}"
             data-canal="${c.n}" aria-label="Canal ${c.n}, ${c.nome}, ${c.aoVivo ? "ao vivo" : "sem live agora"}">
       ${favoritos.has(c.n) ? '<span class="estrela" aria-hidden="true">★</span>' : ""}
-      <span class="linha-topo">
-        <img src="${c.avatar}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <span class="foto">
+        <img src="${c.foto || (c.videoId ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">
         <span class="num">${c.n}</span>
+        <span class="selo-vivo${c.aoVivo ? "" : " dormindo"}"><span class="dot"></span>${c.aoVivo ? "AO VIVO" : "dormindo"}</span>
       </span>
       <h3>${c.nome}</h3>
       <span class="nome-canal">${c.canal}</span>
-      <span class="estado${c.aoVivo ? "" : " dormindo"}">
-        <span class="dot"></span>${c.aoVivo ? "AO VIVO agora" : "dormindo, sem live agora"}
-      </span>
     </button>`).join("")
-    : `<div class="vazio">Nenhum canal aqui ainda.<br>Aperta a estrela num canal pra guardar ele nos favoritos.</div>`;
+    : `<div class="vazio">${buscaTexto ? "Não achei esse desenho.<br>Confere o nome ou apaga a busca pra ver todos." : "Nenhum canal aqui ainda.<br>Aperta a estrela num canal pra guardar ele nos favoritos."}</div>`;
   document.querySelectorAll("[data-canal]").forEach(b =>
     b.addEventListener("click", () => seleciona(CANAIS.find(c => c.n == b.dataset.canal), true)));
 }

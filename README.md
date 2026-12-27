@@ -49,6 +49,31 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só es
 | 27 | 44 Gatos | 44 Gatos em Português | sim |
 | 28 | Nick Jr. | Nick Jr. em Português | sim |
 | 29 | Pocoyo | Pocoyo Português Brasil | sim |
+| 30 | Léo, o Caminhão |  | sim |
+| 31 | Bob Esponja |  | sim |
+| 32 | Larva |  | sim |
+| 33 | Sunny Bunnies |  | sim |
+| 34 | Morphle |  | sim |
+| 35 | Oggy e as Baratas |  | sim |
+| 36 | Oddbods |  | sim |
+| 37 | Bebefinn |  | sim |
+| 38 | Pinkfong |  | sim |
+| 39 | Patrulha Canina |  | sim |
+| 40 | Baby Alive |  | sim |
+| 41 | LooLoo Kids |  | sim |
+| 42 | My Little Pony |  | sim |
+| 43 | Little Baby Bum |  | sim |
+| 44 | Boris e Rufus |  | sim |
+| 45 | Transformers Rescue Bots |  | sim |
+| 46 | Octonautas |  | sim |
+| 47 | Supa Strikas |  | sim |
+| 48 | Looney Tunes |  | sim |
+| 49 | Tom e Jerry |  | sim |
+| 50 | ARPO, o Robô |  | sim |
+| 51 | Simon's Cat |  | sim |
+| 52 | Angry Birds |  | sim |
+| 53 | Popeye |  | sim |
+| 54 | Giramille |  | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
