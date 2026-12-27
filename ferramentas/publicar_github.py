@@ -17,7 +17,7 @@ from client import request  # noqa: E402
 
 REPO = "/repos/Ferreira16of/kids-channel"
 RAIZ = Path(__file__).resolve().parent.parent
-PADROES = ["README.md", ".gitignore", "site/*", "ferramentas/*.py",
+PADROES = ["README.md", "PLANEJAMENTO*.md", ".gitignore", "site/*", "ferramentas/*.py",
            "ferramentas/dados/*"]
 
 
