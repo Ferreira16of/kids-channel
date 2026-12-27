@@ -40,6 +40,14 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só za
 | 18 | Om Nom | Super Toons TV | sim |
 | 19 | Booba | Super Toons TV | sim |
 | 20 | Leo e Tig | Super Toons TV | sim |
+| 21 | Grizzy e os Lemmings | WildBrain Crianças | sim |
+| 22 | Garfield | WildBrain Crianças | sim |
+| 23 | Ben e Holly | Ben e Holly em Português | sim |
+| 24 | Peppa Pig | Peppa Pig em Português | sim |
+| 25 | Peppa de Natal | Peppa Pig em Português | sim |
+| 26 | Peppa no Halloween | Peppa Pig em Português | sim |
+| 27 | PJ Masks | PJ Masks em Português | sim |
+| 28 | Luluzinha | Luluzinha, WildBrain | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
