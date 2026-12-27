@@ -47,6 +47,7 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só za
 | 25 | PJ Masks | PJ Masks em Português | sim |
 | 26 | Luluzinha | Luluzinha, WildBrain | sim |
 | 27 | 44 Gatos | 44 Gatos em Português | sim |
+| 28 | Nick Jr. | Nick Jr. em Português | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
