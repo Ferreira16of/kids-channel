@@ -44,10 +44,9 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só za
 | 22 | Garfield | WildBrain Crianças | sim |
 | 23 | Ben e Holly | Ben e Holly em Português | sim |
 | 24 | Peppa Pig | Peppa Pig em Português | sim |
-| 25 | Peppa de Natal | Peppa Pig em Português | sim |
-| 26 | Peppa no Halloween | Peppa Pig em Português | sim |
-| 27 | PJ Masks | PJ Masks em Português | sim |
-| 28 | Luluzinha | Luluzinha, WildBrain | sim |
+| 25 | PJ Masks | PJ Masks em Português | sim |
+| 26 | Luluzinha | Luluzinha, WildBrain | sim |
+| 27 | 44 Gatos | 44 Gatos em Português | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
@@ -65,3 +64,15 @@ Push na branch `main` deste repositório publica automaticamente na Vercel
 (projeto `tv-infantil`, pasta raiz `site`).
 
 Os desenhos, nomes e imagens pertencem aos seus respectivos canais e estúdios.
+
+## Lives temporárias ficam fora da grade
+
+Nem toda live é canal 24h. Live de época (Natal, Halloween, férias) ou de
+tema passageiro acaba, e canal da grade apontando pra ela morre junto.
+A auditoria em `ferramentas/auditoria_lives.py` mostra há quantos dias cada
+live está no ar: live rodando há semanas ou meses é 24h de verdade
+(Bluey há quase um ano, Luluzinha há mais de um ano); live temática ou que
+começou hoje é temporária. Por isso Peppa de Natal e Peppa no Halloween
+não viraram canal: a Peppa entra pelo canal, que sempre resolve a live
+atual dela. O mesmo vale pro 44 Gatos, cuja live do momento é uma
+maratona de Natal.
