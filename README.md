@@ -73,7 +73,7 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só es
 | 51 | Simon's Cat |  | sim |
 | 52 | Angry Birds |  | sim |
 | 53 | Popeye |  | sim |
-| 54 | Giramille |  | sim |
+| 54 | Peppa Pig Músicas |  | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
