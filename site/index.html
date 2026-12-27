@@ -689,7 +689,6 @@ function montaGrade(){
         <span class="selo-vivo${c.aoVivo ? "" : " dormindo"}"><span class="dot"></span>${c.aoVivo ? "AO VIVO" : "dormindo"}</span>
       </span>
       <h3>${c.nome}</h3>
-      <span class="nome-canal">${c.canal}</span>
     </button>`).join("")
     : `<div class="vazio">${buscaTexto ? "Não achei esse desenho.<br>Confere o nome ou apaga a busca pra ver todos." : "Nenhum canal aqui ainda.<br>Aperta a estrela num canal pra guardar ele nos favoritos."}</div>`;
   document.querySelectorAll("[data-canal]").forEach(b =>
