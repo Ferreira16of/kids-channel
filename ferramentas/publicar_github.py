@@ -15,7 +15,7 @@ sys.path.insert(
     0, "/home/hatch/workspace/custom-connectors/custom.github-api/bin")
 from client import request  # noqa: E402
 
-REPO = "/repos/Ferreira16of/tv-infantil"
+REPO = "/repos/Ferreira16of/kids-channel"
 RAIZ = Path(__file__).resolve().parent.parent
 PADROES = ["README.md", ".gitignore", "site/*", "ferramentas/*.py",
            "ferramentas/dados/*"]
@@ -31,7 +31,7 @@ def arquivos():
 
 
 def main():
-    mensagem = sys.argv[1] if len(sys.argv) > 1 else "Atualiza a TV Infantil"
+    mensagem = sys.argv[1] if len(sys.argv) > 1 else "Atualiza o Kids Channel"
 
     status, ref = request("GET", f"{REPO}/git/ref/heads/main")
     assert status == 200, f"ref main: HTTP {status} {ref}"

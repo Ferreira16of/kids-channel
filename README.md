@@ -3,7 +3,7 @@
 Uma TV de desenhos no navegador: os canais oficiais infantis do YouTube que ficam
 ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só zapear.
 
-**No ar:** https://tv-infantil-seven.vercel.app
+**No ar:** https://kids-channel.vercel.app
 
 ## Como funciona
 
@@ -62,7 +62,7 @@ O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 ## Publicação
 
 Push na branch `main` deste repositório publica automaticamente na Vercel
-(projeto `tv-infantil`, pasta raiz `site`).
+(projeto `kids-channel`, pasta raiz `site`).
 
 Os desenhos, nomes e imagens pertencem aos seus respectivos canais e estúdios.
 

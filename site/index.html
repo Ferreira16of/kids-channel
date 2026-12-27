@@ -432,7 +432,7 @@ const tela = $("tela"), cartaz = $("cartaz"), estatica = $("estatica"), numeroCa
 let atual = null;          // canal selecionado
 let tocando = false;       // já apertou o play alguma vez
 let filtroAtual = "todos";
-let favoritos = new Set(JSON.parse(localStorage.getItem("tv-infantil-favoritos") || "[]"));
+let favoritos = new Set(JSON.parse((localStorage.getItem("kids-channel-favoritos") || localStorage.getItem("tv-infantil-favoritos")) || "[]"));
 let player = null, apiPronta = false, tentouFallback = false;
 
 const aoVivoTotal = CANAIS.filter(c => c.aoVivo).length;
@@ -552,7 +552,7 @@ document.head.appendChild(tagApi);
 
 function seleciona(c, comPlay){
   atual = c;
-  localStorage.setItem("tv-infantil-ultimo-canal", c.n);
+  localStorage.setItem("kids-channel-ultimo-canal", c.n);
   $("agora-rotulo").textContent = c.aoVivo ? `Canal ${c.n} · ao vivo` : `Canal ${c.n} · sem live agora`;
   $("agora-titulo").textContent = c.nome;
   $("agora-canal").textContent = `${c.canal} · ${c.passando}`;
@@ -581,7 +581,7 @@ $("btn-proximo").addEventListener("click", () => zapeia(1, false));
 $("btn-favorito").addEventListener("click", () => {
   if (!atual) return;
   favoritos.has(atual.n) ? favoritos.delete(atual.n) : favoritos.add(atual.n);
-  localStorage.setItem("tv-infantil-favoritos", JSON.stringify([...favoritos]));
+  localStorage.setItem("kids-channel-favoritos", JSON.stringify([...favoritos]));
   $("btn-favorito").classList.toggle("ativo", favoritos.has(atual.n));
   montaGrade();
 });
@@ -631,7 +631,7 @@ $("tecla-apagar").addEventListener("click", () => {
 
 /* abre no último canal assistido, ou no primeiro ao vivo */
 montaFiltros();
-const ultimo = CANAIS.find(c => c.n == localStorage.getItem("tv-infantil-ultimo-canal"));
+const ultimo = CANAIS.find(c => c.n == (localStorage.getItem("kids-channel-ultimo-canal") || localStorage.getItem("tv-infantil-ultimo-canal")));
 seleciona(ultimo || CANAIS.find(c => c.aoVivo), false);
 </script>
 </body>
