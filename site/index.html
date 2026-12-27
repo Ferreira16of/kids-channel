@@ -195,7 +195,7 @@
   .canal-card:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(18,40,75,.9)}
   .canal-card.selecionado{background:#fff3cf; outline:4px solid var(--cor,#ccc); outline-offset:-4px}
   .canal-card .foto{position:relative; aspect-ratio:16/9; background:var(--cor,#ccc)}
-  .canal-card .foto img{width:100%; height:100%; object-fit:cover; display:block}
+  .canal-card .foto img{width:100%; height:100%; object-fit:contain; display:block}
   .canal-card .num{
     position:absolute; top:8px; left:8px;
     font-family:"Baloo 2"; font-weight:800; font-size:22px; color:#fff;
@@ -675,7 +675,7 @@ function montaGrade(){
             data-canal="${c.n}" aria-label="Canal ${c.n}, ${c.nome}, ${c.aoVivo ? "ao vivo" : "sem live agora"}">
       ${favoritos.has(c.n) ? '<span class="estrela" aria-hidden="true">★</span>' : ""}
       <span class="foto">
-        <img src="${c.foto || (c.videoId ? `https://i.ytimg.com/vi/${c.videoId}/hqdefault.jpg` : c.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <img src="${[14,17,28,31,48,49].includes(c.n) && c.foto ? c.foto : c.avatar}" alt="" loading="lazy" referrerpolicy="no-referrer">
         <span class="num">${c.n}</span>
         <span class="selo-vivo${c.aoVivo ? "" : " dormindo"}"><span class="dot"></span>${c.aoVivo ? "AO VIVO" : "dormindo"}</span>
       </span>
