@@ -86,12 +86,25 @@ def canal_por_id(channel_id):
     }
 
 
-def lives_do_canal(channel_id):
+def lives_do_canal(channel_id, nome_canal=None):
     status, data = get("search", {
         "part": "snippet", "channelId": channel_id, "eventType": "live",
-        "type": "video", "maxResults": 5})
+        "type": "video", "maxResults": 25})
     if status != 200:
         return {"erro": f"HTTP {status}", "detalhe": data}
+    if not data.get("items"):
+        # a busca por channelId às vezes volta vazia com live no ar
+        # (Discovery Kids, Miraculous, Ursos e Adult Swim em 27/12/2026);
+        # busca pelo nome e fica só com o que é do canal mesmo
+        nome = nome_canal or canal_por_id(channel_id).get("nome")
+        if nome:
+            st2, d2 = get("search", {
+                "part": "snippet", "q": f"{nome} ao vivo",
+                "eventType": "live", "type": "video", "maxResults": 25,
+                "relevanceLanguage": "pt", "regionCode": "BR"})
+            if st2 == 200:
+                data = {"items": [i for i in d2.get("items", [])
+                                  if i["snippet"]["channelId"] == channel_id]}
     lives = []
     for it in data.get("items", []):
         vid = it["id"].get("videoId")

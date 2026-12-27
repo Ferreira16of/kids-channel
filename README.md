@@ -22,7 +22,7 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só es
 |---|---|---|---|
 | 1 | Os Jovens Titãs em Ação | Cartoon Network Brasil | sim |
 | 2 | Ben 10 | Ben 10 Brasil | sim |
-| 3 | Ursos sem Curso | Ursos sem Curso | não |
+| 3 | Ursos sem Curso | Ursos sem Curso | nsim |
 | 4 | Hora de Aventura | Hora de Aventura Brasil | sim |
 | 5 | Clarêncio, o Otimista | Clarêncio Brasil | sim |
 | 6 | As Meninas Superpoderosas | As Meninas Superpoderosas | sim |
@@ -31,12 +31,12 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só es
 | 9 | Pica-Pau | Pica-Pau em Português | sim |
 | 10 | Picolino | Pica-Pau em Português | sim |
 | 11 | Bluey | Bluey Português Brasil | sim |
-| 12 | Miraculous Ladybug | Miraculous, As Aventuras de Ladybug | não |
+| 12 | Miraculous Ladybug | Miraculous, As Aventuras de Ladybug | nsim |
 | 13 | Masha e o Urso | TaDaBoom Português | sim |
-| 14 | Discovery Kids | Discovery Kids Brasil | não |
+| 14 | Discovery Kids | Discovery Kids Brasil | nsim |
 | 15 | Talking Tom | Talking Tom & Friends Brasil | sim |
 | 16 | Pokémon (em português) | Pokémon TV oficial | sim |
-| 17 | Adult Swim | Adult Swim Brasil | não |
+| 17 | Adult Swim | Adult Swim Brasil | nsim |
 | 18 | Om Nom | Super Toons TV | sim |
 | 19 | Booba | Super Toons TV | sim |
 | 20 | Leo e Tig | Super Toons TV | sim |
