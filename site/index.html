@@ -99,6 +99,40 @@
     background:transparent; color:#fff; border:0; font-weight:900; font-size:15px;
     text-decoration:underline; text-underline-offset:4px; padding:4px;
   }
+  .controles-tv{
+    position:absolute; inset:0; z-index:7; display:none;
+  }
+  .controles-tv.ativo{display:block}
+  .controles-tv .barra{
+    position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center;
+    gap:10px; padding:12px 14px;
+    background:linear-gradient(transparent, rgba(0,0,0,.55));
+    opacity:0; transition:opacity .25s;
+  }
+  .controles-tv.mostra .barra{opacity:1}
+  .controles-tv .pilula-vivo{
+    background:var(--coral); color:#fff; font-family:"Baloo 2"; font-weight:800;
+    font-size:13px; letter-spacing:.08em; padding:4px 12px; border-radius:999px;
+  }
+  .controles-tv .espaco{flex:1}
+  .btn-tv{
+    width:46px; height:46px; border-radius:50%; border:3px solid #fff;
+    background:rgba(18,40,75,.75); color:#fff; display:grid; place-items:center;
+    box-shadow:0 4px 0 rgba(0,0,0,.35); transition:transform .12s;
+  }
+  .btn-tv:hover{transform:scale(1.08)}
+  .btn-tv:active{transform:translateY(2px)}
+  .btn-tv svg{width:20px; height:20px; fill:currentColor}
+  .flash-play{
+    position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  }
+  .flash-play span{
+    width:84px; height:84px; border-radius:50%; background:rgba(18,40,75,.72);
+    border:4px solid #fff; display:grid; place-items:center; color:#fff;
+    opacity:0; transform:scale(.8); transition:opacity .2s, transform .2s;
+  }
+  .flash-play.mostra span{opacity:1; transform:scale(1)}
+  .flash-play svg{width:36px; height:36px; fill:currentColor}
   .embaixo-tv{
     display:flex; align-items:center; gap:10px; padding:14px 4px 2px; flex-wrap:wrap;
   }
@@ -252,6 +286,15 @@
         <div class="cartaz" id="cartaz"></div>
         <div class="estatica" id="estatica"></div>
         <div class="numero-canal" id="numero-canal"></div>
+        <div class="controles-tv" id="controles-tv">
+          <div class="flash-play" id="flash-play"><span id="flash-icone"></span></div>
+          <div class="barra">
+            <span class="pilula-vivo">AO VIVO</span>
+            <span class="espaco"></span>
+            <button class="btn-tv" id="btn-som" aria-label="Ligar ou desligar o som"></button>
+            <button class="btn-tv" id="btn-tela-cheia" aria-label="Tela cheia"></button>
+          </div>
+        </div>
       </div>
       <div class="embaixo-tv">
         <div class="agora">
@@ -479,7 +522,7 @@ function montaGrade(){
 /* ---------- player ---------- */
 function srcEmbed(c, forcaCanal){
   const base = "https://www.youtube-nocookie.com/embed/";
-  const params = "autoplay=1&rel=0&playsinline=1&enablejsapi=1";
+  const params = "autoplay=1&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&disablekb=1";
   if (c.videoId && !forcaCanal) return `${base}${c.videoId}?${params}`;
   return `${base}live_stream?channel=${c.channelId}&${params}`;
 }
@@ -492,7 +535,46 @@ function limpaTela(){
   player = null;
 }
 
+const controlesTv = $("controles-tv");
+const ICONES = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>',
+  som: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+  mudo: '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4L13.8 12l-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4L16.6 12z"/></svg>',
+  cheia: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>'
+};
+$("btn-som").innerHTML = ICONES.som;
+$("btn-tela-cheia").innerHTML = ICONES.cheia;
+let timerControles = null;
+function acordaControles(){
+  controlesTv.classList.add("mostra");
+  clearTimeout(timerControles);
+  timerControles = setTimeout(() => controlesTv.classList.remove("mostra"), 2600);
+}
+controlesTv.addEventListener("pointermove", acordaControles);
+controlesTv.addEventListener("click", (e) => {
+  if (e.target.closest("button")) return;
+  if (!player || !player.getPlayerState) return;
+  const tocandoAgora = player.getPlayerState() === 1;
+  if (tocandoAgora) player.pauseVideo(); else player.playVideo();
+  $("flash-icone").innerHTML = tocandoAgora ? ICONES.pause : ICONES.play;
+  $("flash-play").classList.add("mostra");
+  setTimeout(() => $("flash-play").classList.remove("mostra"), 650);
+  acordaControles();
+});
+$("btn-som").addEventListener("click", () => {
+  if (!player || !player.isMuted) return;
+  if (player.isMuted()){ player.unMute(); $("btn-som").innerHTML = ICONES.som; }
+  else { player.mute(); $("btn-som").innerHTML = ICONES.mudo; }
+  acordaControles();
+});
+$("btn-tela-cheia").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else tela.requestFullscreen && tela.requestFullscreen();
+});
+
 function mostraCartaz(c){
+  controlesTv.classList.remove("ativo");
   limpaTela();
   cartaz.style.background = `linear-gradient(150deg, ${c.cor} 0%, #12284b 130%)`;
   cartaz.style.display = "flex";
@@ -520,7 +602,9 @@ function toca(c){
   tentouFallback = false;
   cartaz.style.display = "none";
   limpaTela();
-  if (c.hls){ tocaHls(c); return; }
+  if (c.hls){ controlesTv.classList.remove("ativo"); tocaHls(c); return; }
+  controlesTv.classList.add("ativo");
+  acordaControles();
   const iframe = document.createElement("iframe");
   iframe.id = "player-yt";
   iframe.src = srcEmbed(c, false);
