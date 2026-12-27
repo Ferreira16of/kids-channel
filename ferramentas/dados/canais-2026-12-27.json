@@ -1,0 +1,258 @@
+{
+  "video_solto": {
+    "video_id": "dSr19uee_Vk",
+    "titulo": "AO VIVO 🔴 Os Jovens Titãs Em Ação | Cartoon Network Brasil",
+    "channel_id": "UC1toK6UDXwreacdepXYcyqA",
+    "channel_title": "Cartoon Network Brasil",
+    "live_broadcast_content": "live",
+    "embeddable": true,
+    "espectadores": "527"
+  },
+  "canais": [
+    {
+      "channel_id": "UC1toK6UDXwreacdepXYcyqA",
+      "nome": "Cartoon Network Brasil",
+      "custom_url": "@brcartoonnetworkvideos",
+      "avatar": "https://yt3.ggpht.com/hhI9d6V_KqaHujzYgVGIVIuYbnaJaLlXpgeHpzS6gdYn_Ztn3bPl5ZDnZYy0cyWbF58OOdiG=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "7790000",
+      "origem": "video dSr19uee_Vk",
+      "handle": "brcartoonnetworkvideos",
+      "lives": []
+    },
+    {
+      "handle": "Ben10Brasil",
+      "channel_id": "UCL2n7VnndYlbq6wiz6bxl0Q",
+      "nome": "Ben 10 Brasil",
+      "custom_url": "@ben10brasil",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_l6fURr3NHoDdYPttoaYeFyzNQDMdA0T9lsdr38xu9IuV0=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "3060000",
+      "lives": [
+        {
+          "video_id": "DpKbQp0gAJ0",
+          "titulo": "🌎💥 UM MUNDO CHEIO DE AÇÃO: Aventuras sem fim para Ben! 👽⚡ | Cartoon Network",
+          "thumb": "https://i.ytimg.com/vi/DpKbQp0gAJ0/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "149"
+        }
+      ]
+    },
+    {
+      "handle": "UrsossemCursobr",
+      "channel_id": "UCY0GuWLnEfjbdtYx5gZ8i0A",
+      "nome": "Ursos sem Curso",
+      "custom_url": "@ursossemcursobr",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_nKOoPFXVL-MBhJGtWTw6J_ORPm0XgN_Iaal0_G39aIWA=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "1150000",
+      "lives": []
+    },
+    {
+      "handle": "HoradeAventuraBrasil",
+      "channel_id": "UCMHZYGeVSKFoN0b5nIBv0jQ",
+      "nome": "Hora de Aventura Brasil - Adventure Time",
+      "custom_url": "@horadeaventurabrasil",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_mcZZ4yvXp_xx_dpUbGz9Z5szz8Yf-J3BzjxT9gauvRmQ=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "622000",
+      "lives": [
+        {
+          "video_id": "oCcA09Xod_s",
+          "titulo": "🗺️ NA COMPANHIA DE FINN E JAKE! Grandes histórias na Terra de Ooo 🗡️✨ | Cartoon Network 🇧🇷",
+          "thumb": "https://i.ytimg.com/vi/oCcA09Xod_s/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "65"
+        }
+      ]
+    },
+    {
+      "handle": "Clarenciobr",
+      "channel_id": "UC4iLkp0FFDLiAnj_CJLGysQ",
+      "nome": "Clarêncio, o Otimista Brasil",
+      "custom_url": "@clarenciobr",
+      "avatar": "https://yt3.ggpht.com/MWWjv9vef54oseJyvfgICNVYo5dJ9jcy-ey4U-PMFMCj61r77tfoMcfkJqfzqt5BVIRsfofzSQ=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "83700",
+      "lives": [
+        {
+          "video_id": "CQlaB616XZE",
+          "titulo": "😜😆 Clarêncio: Amigos e família! Zero glamour, mil histórias para contar! 💛📺 | Cartoon Network",
+          "thumb": "https://i.ytimg.com/vi/CQlaB616XZE/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "68"
+        }
+      ]
+    },
+    {
+      "handle": "AsMeninasSuperpoderosasBR",
+      "channel_id": "UCnB03VWWHmgG0SZJ0LK0R6g",
+      "nome": "As Meninas Superpoderosas - The Powerpuff Girls",
+      "custom_url": "@asmeninassuperpoderosasbr",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_kqpdf3OfJefCyU50NcXRSr7XPdN6imqSF83vPbbWq4cBA=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "1750000",
+      "lives": [
+        {
+          "video_id": "WPtb_aWJYrE",
+          "titulo": "💛💚💙 Irmãs! Heroínas! FORÇA E DIVERSÃO EM CADA MISSÃO 😁💪🏻😀 | Cartoon Network 🇧🇷",
+          "thumb": "https://i.ytimg.com/vi/WPtb_aWJYrE/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "34"
+        }
+      ]
+    },
+    {
+      "handle": "stevenuniversobr",
+      "channel_id": "UC3IIbdGzO_8TqqNDzUR-gBg",
+      "nome": "Steven Universo Brasil ",
+      "custom_url": "@stevenuniversobr",
+      "avatar": "https://yt3.ggpht.com/FF24rmSiihp9aoA-icMG1QLukGooGSZ8q3pW4oc9aG1gimHH-0JGHxHjMLVpK04qYhtehLKFTMA=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "1320000",
+      "lives": [
+        {
+          "video_id": "cNGdonXHmT0",
+          "titulo": "🔴 Reviva os melhores momentos da 3ª temporada de Steven Universo 💎✨ | Cartoon Network",
+          "thumb": "https://i.ytimg.com/vi/cNGdonXHmT0/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "2"
+        }
+      ]
+    },
+    {
+      "handle": "oincrivelmundodegumball5598",
+      "channel_id": "UC0CNGfg_nO5ZnmWwhyQvQLg",
+      "nome": "O Incrível Mundo de Gumball",
+      "custom_url": "@oincrivelmundodegumball5598",
+      "avatar": "https://yt3.ggpht.com/CfIe4VyPBRqV5_Lt83ymyv7e02skZZ-uePwKlD1kiNCvT29l_u981ES7ly9UDwVfuGJCHtwXbQ=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "2660000",
+      "lives": [
+        {
+          "video_id": "KBIn7AB010o",
+          "titulo": "🔴 ELMORE EM CAOS: Gumball, Darwin e os Wattersons levam a diversão ao extremo! 🤯🍔📱| CN 🇧🇷",
+          "thumb": "https://i.ytimg.com/vi/KBIn7AB010o/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "64"
+        }
+      ]
+    },
+    {
+      "handle": "BRCartoonNetworkvideos",
+      "channel_id": "UC1toK6UDXwreacdepXYcyqA",
+      "nome": "Cartoon Network Brasil",
+      "custom_url": "@brcartoonnetworkvideos",
+      "avatar": "https://yt3.ggpht.com/hhI9d6V_KqaHujzYgVGIVIuYbnaJaLlXpgeHpzS6gdYn_Ztn3bPl5ZDnZYy0cyWbF58OOdiG=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "7790000",
+      "lives": []
+    },
+    {
+      "handle": "PicaPau",
+      "channel_id": "UCiFg-2CjsG_xcSsHNjDeLpw",
+      "nome": "Pica-Pau em Português",
+      "custom_url": "@picapau",
+      "avatar": "https://yt3.ggpht.com/rby8gYASTYExwD2aXrVSPHDtPwcWuYV2CTu4n3QvEns4zSko_kz-09xqfGa7mBW042h6mtALfw=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "9110000",
+      "lives": [
+        {
+          "video_id": "VtpjL-JTyxw",
+          "titulo": "LIVE 🔴 Pica-Pau Quer Sua Pizza AGORA! 🍕Pica-Pau em Português 📺 Maratona de Episódios",
+          "thumb": "https://i.ytimg.com/vi/VtpjL-JTyxw/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "926"
+        },
+        {
+          "video_id": "cDY37TwKT2I",
+          "titulo": "LIVE 🔴 Maratona de Férias ❄️🐧 Todos os Episódios do Picolino ❄️ Pica-Pau em Português",
+          "thumb": "https://i.ytimg.com/vi/cDY37TwKT2I/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "190"
+        }
+      ]
+    },
+    {
+      "handle": "blueyportuguesbrasil-canal",
+      "channel_id": "UCxTmdyNdj-s9t79UjVdLT_g",
+      "nome": "Bluey Português Brasil - Canal Oficial",
+      "custom_url": "@blueyportuguesbrasil-canal",
+      "avatar": "https://yt3.ggpht.com/NdfWZqt5BAGUi-wRfPHRDtLVXvlc4lvSymF3HyNOQ3jaTQcnm0Ngj72S8hZwzjPlxi8IWSq9Eyw=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "4310000",
+      "lives": [
+        {
+          "video_id": "OBe-ehVPKKk",
+          "titulo": "🔴AO VIVO: Bluey Episódios Completos em HD 💙 ✨ | 24 HORAS | Melhores Episódios de Bluey | Bluey",
+          "thumb": "https://i.ytimg.com/vi/OBe-ehVPKKk/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "4191"
+        }
+      ]
+    },
+    {
+      "handle": "Miraculous_Ladybug_Brasil",
+      "channel_id": "UCBDEu1tO_K4CpfHJqo6jxmQ",
+      "nome": "MIRACULOUS - As Aventuras de Ladybug",
+      "custom_url": "@miraculous_ladybug_brasil",
+      "avatar": "https://yt3.ggpht.com/_m7yfcKb9Flt5tw2RqLmEASH-WtUtQozOcxMNrPQF85PTyFnMCinyv4IVrMaGkHZR_BUQFUazw=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "4430000",
+      "lives": []
+    },
+    {
+      "handle": "TaDaBoomBRAZIL",
+      "channel_id": "UCawMahIiRYOA8uzQMbDz5iQ",
+      "nome": "TaDaBoom Português",
+      "custom_url": "@tadaboombrazil",
+      "avatar": "https://yt3.ggpht.com/TyNqCnBLmBhrOCep-W4DjsEa9NZuXUzW7iVAXmpC4GZKxqlchfoVo_p7YBqSQP6Rw4ELNkmAxCo=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "988000",
+      "lives": [
+        {
+          "video_id": "jwBEnoD4aZI",
+          "titulo": "🔴 LIVE 🎤 TaDaBoom Português 🌟 Todas as músicas e episódios de Masha e o Urso! 👱‍♀️🐻",
+          "thumb": "https://i.ytimg.com/vi/jwBEnoD4aZI/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "245"
+        }
+      ]
+    },
+    {
+      "handle": "DiscoveryKidsBR",
+      "channel_id": "UCb7mSDa6UVj6ZEbvpd8_iyg",
+      "nome": "Discovery Kids Brasil",
+      "custom_url": "@discoverykidsbr",
+      "avatar": "https://yt3.ggpht.com/6dvWnagW8wfXPkf6nHVrzb7LhmfgFxTCpdStYEM8Ko8Ru9tfZVYEuQCDOL5g6ZNIb4K68Y48lBk=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "5370000",
+      "lives": []
+    },
+    {
+      "handle": "TalkingFriendsBR",
+      "channel_id": "UCY9xIaF8CIdS23e0W6nHAmg",
+      "nome": "Talking Tom & Friends Brasil",
+      "custom_url": "@talkingfriendsbr",
+      "avatar": "https://yt3.ggpht.com/ytc/AIdro_l_aiJXSwOXFa1a21XKVo99RFT4XF5X00q5nv_TdV7zDaE=s800-c-k-c0x00ffffff-no-rj",
+      "inscritos": "8240000",
+      "lives": [
+        {
+          "video_id": "t4p8uMxhrzI",
+          "titulo": "Talking Tom ⭐️  MEGAMARATONA 😹 Histórias engraçadas do Talking Tom 💙",
+          "thumb": "https://i.ytimg.com/vi/t4p8uMxhrzI/hqdefault.jpg",
+          "embeddable": true,
+          "privacy": "public",
+          "live_broadcast_content": "live",
+          "espectadores": "254"
+        }
+      ]
+    }
+  ]
+}

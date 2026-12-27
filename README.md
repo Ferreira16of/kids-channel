@@ -1,0 +1,55 @@
+# TV Infantil — zapeia aí!
+
+Uma TV de desenhos no navegador: os canais oficiais infantis do YouTube que ficam
+ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só zapear.
+
+**No ar:** https://tv-infantil-principal-team1.vercel.app
+
+## Como funciona
+
+- Cada canal é a live oficial do próprio desenho no YouTube, tocando embutida
+  na página (`youtube-nocookie.com/embed/live_stream?channel=...`).
+- Canal com live específica de um desenho dentro de um canal maior (Jovens Titãs
+  no Cartoon Network, Picolino no Pica-Pau, Pokémon em português) entra pelo
+  vídeo daquela live; se ela acabar, o player cai pra live atual do canal.
+- Canal sem live no momento aparece como "dormindo", com botão pra zapear pra
+  um canal ao vivo. Se ele voltar ao vivo, o site pega sozinho.
+- Favoritos e último canal ficam guardados no aparelho. Sem cadastro.
+
+## Grade (conferida em 27/12/2026)
+
+| Canal | Desenho | Canal no YouTube | Ao vivo na conferência |
+|---|---|---|---|
+| 1 | Os Jovens Titãs em Ação | Cartoon Network Brasil | sim |
+| 2 | Ben 10 | Ben 10 Brasil | sim |
+| 3 | Ursos sem Curso | Ursos sem Curso | não |
+| 4 | Hora de Aventura | Hora de Aventura Brasil | sim |
+| 5 | Clarêncio, o Otimista | Clarêncio Brasil | sim |
+| 6 | As Meninas Superpoderosas | As Meninas Superpoderosas | sim |
+| 7 | Steven Universo | Steven Universo Brasil | sim |
+| 8 | O Incrível Mundo de Gumball | O Incrível Mundo de Gumball | sim |
+| 9 | Pica-Pau | Pica-Pau em Português | sim |
+| 10 | Picolino | Pica-Pau em Português | sim |
+| 11 | Bluey | Bluey Português Brasil | sim |
+| 12 | Miraculous Ladybug | Miraculous, As Aventuras de Ladybug | não |
+| 13 | Masha e o Urso | TaDaBoom Português | sim |
+| 14 | Discovery Kids | Discovery Kids Brasil | não |
+| 15 | Talking Tom | Talking Tom & Friends Brasil | sim |
+| 16 | Pokémon (em português) | Pokémon TV oficial | sim |
+
+O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
+(português, inglês e espanhol). A grade sempre aponta pra live em português.
+
+## Estrutura
+
+- `site/` — o site em si (HTML, CSS e JS num arquivo só, sem build).
+  É a pasta raiz do projeto na Vercel.
+- `ferramentas/` — scripts de conferência dos canais na YouTube Data API
+  (nome, avatar, live atual, idioma e se permite embed) e os dados coletados.
+
+## Publicação
+
+Push na branch `main` deste repositório publica automaticamente na Vercel
+(projeto `tv-infantil`, pasta raiz `site`).
+
+Os desenhos, nomes e imagens pertencem aos seus respectivos canais e estúdios.

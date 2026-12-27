@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV Infantil — zapeia aí! Desenhos ao vivo 24 horas</title>
+<meta name="description" content="Uma TV de desenhos com os canais oficiais infantis do YouTube: Bluey, Pica-Pau, Ben 10, Gumball, Jovens Titãs e mais, ao vivo 24 horas. É só zapear.">
+<meta name="theme-color" content="#12284b">
+<meta property="og:title" content="TV Infantil — zapeia aí!">
+<meta property="og:description" content="Desenhos ao vivo 24 horas nos canais oficiais do YouTube. Bluey, Pica-Pau, Ben 10, Gumball e mais.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='16' width='52' height='40' rx='9' fill='%23ffcf3f'/%3E%3Cpath d='M22 6l10 12M42 6L32 18' stroke='%2312284b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M27 27l16 9-16 9z' fill='%23ff5a5f'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12284b; --cream:#fff6e5; --paper:#fffdf7; --coral:#ff5a5f;
+    --sun:#ffcf3f; --teal:#12b5a5; --sky:#4db6ff; --grape:#7c5cff;
+    --radius:22px; --shadow:0 6px 0 rgba(18,40,75,.9);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif; font-weight:700;
+    background-image:radial-gradient(rgba(18,40,75,.07) 2.2px, transparent 2.3px);
+    background-size:26px 26px;
+  }
+  h1,h2,.baloo{font-family:"Baloo 2","Nunito",sans-serif}
+  button{font:inherit; cursor:pointer; color:inherit}
+  button:focus-visible,a:focus-visible{outline:4px solid var(--sky); outline-offset:2px}
+
+  /* ---------- topo ---------- */
+  header{
+    max-width:1280px; margin:0 auto; padding:18px 20px 6px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .logo{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+  .logo svg{width:58px; height:58px; flex:none; filter:drop-shadow(0 4px 0 rgba(18,40,75,.9))}
+  .logo .nome{font-family:"Baloo 2"; font-weight:800; font-size:clamp(28px,4.5vw,40px); line-height:.95; letter-spacing:-.5px}
+  .logo .nome em{font-style:normal; color:var(--coral)}
+  .logo .slogan{font-size:14px; font-weight:900; color:#5a6b8c; margin-top:2px}
+  .topo-info{margin-left:auto; display:flex; gap:10px; flex-wrap:wrap}
+  .pilula{
+    background:var(--paper); border:3px solid var(--ink); border-radius:999px;
+    padding:7px 14px; font-weight:900; font-size:14px; box-shadow:0 4px 0 rgba(18,40,75,.9);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .ponto-vivo{width:11px; height:11px; border-radius:50%; background:var(--coral); animation:pulsa 1.4s infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+
+  /* ---------- palco + grade ---------- */
+  main{
+    max-width:1280px; margin:0 auto; padding:14px 20px 8px;
+    display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:22px; align-items:start;
+  }
+  .palco{position:sticky; top:14px}
+  .tv{
+    background:var(--ink); border:4px solid var(--ink); border-radius:30px;
+    padding:14px; box-shadow:0 10px 0 rgba(18,40,75,.9);
+  }
+  .tela{
+    position:relative; aspect-ratio:16/9; background:#000; border-radius:18px;
+    overflow:hidden;
+  }
+  .tela iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .estatica{
+    position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
+  }
+  .estatica.ligada{opacity:.92}
+  .numero-canal{
+    position:absolute; top:14px; right:16px; z-index:6; pointer-events:none;
+    font-family:"Baloo 2"; font-weight:800; font-size:44px; color:#fff;
+    text-shadow:0 3px 0 rgba(0,0,0,.55); opacity:0; transition:opacity .25s;
+  }
+  .numero-canal.mostra{opacity:1}
+  .cartaz{
+    position:absolute; inset:0; z-index:4; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center;
+    padding:24px; color:#fff;
+  }
+  .cartaz img{
+    width:104px; height:104px; border-radius:50%; object-fit:cover;
+    border:5px solid #fff; box-shadow:0 6px 0 rgba(0,0,0,.35); background:#fff;
+  }
+  .cartaz h2{margin:0; font-size:clamp(26px,4vw,40px); font-weight:800; line-height:1.05; text-shadow:0 3px 0 rgba(0,0,0,.3)}
+  .cartaz p{margin:0; font-weight:800; opacity:.95; max-width:460px}
+  .btn-assistir{
+    background:var(--coral); color:#fff; border:3px solid #fff; border-radius:999px;
+    font-family:"Baloo 2"; font-weight:800; font-size:22px; padding:12px 34px;
+    box-shadow:0 6px 0 rgba(0,0,0,.4); transition:transform .12s;
+  }
+  .btn-assistir:hover{transform:translateY(-2px) scale(1.03)}
+  .btn-assistir:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.4)}
+  .cartaz .secundario{
+    background:transparent; color:#fff; border:0; font-weight:900; font-size:15px;
+    text-decoration:underline; text-underline-offset:4px; padding:4px;
+  }
+  .embaixo-tv{
+    display:flex; align-items:center; gap:10px; padding:14px 4px 2px; flex-wrap:wrap;
+  }
+  .agora{color:#fff; min-width:0; flex:1}
+  .agora .rotulo{font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:var(--sun)}
+  .agora .titulo{font-family:"Baloo 2"; font-weight:800; font-size:clamp(19px,2.6vw,26px); line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .agora .canal{font-size:14px; font-weight:800; color:#b9c8e4; line-height:1.35}
+  .controle{display:flex; gap:8px}
+  .btn-controle{
+    width:52px; height:52px; border-radius:16px; border:3px solid var(--ink);
+    background:var(--sun); display:grid; place-items:center; box-shadow:0 4px 0 rgba(0,0,0,.55);
+    transition:transform .1s;
+  }
+  .btn-controle:hover{transform:translateY(-2px)}
+  .btn-controle:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.55)}
+  .btn-controle svg{width:26px; height:26px}
+  .btn-controle.favorito{background:#fff}
+  .btn-controle.favorito.ativo{background:var(--coral)}
+  .btn-controle.favorito.ativo svg path{fill:#fff}
+  .dica-teclas{margin:12px 4px 0; font-size:13.5px; font-weight:800; color:#5a6b8c}
+  .dica-teclas kbd{
+    background:var(--paper); border:2px solid var(--ink); border-bottom-width:4px;
+    border-radius:7px; padding:0 7px; font-family:inherit; font-weight:900; font-size:12.5px;
+  }
+
+  /* ---------- grade de canais ---------- */
+  .grade-cabeca{display:flex; align-items:baseline; gap:10px; margin:2px 2px 10px}
+  .grade-cabeca h2{margin:0; font-size:26px; font-weight:800}
+  .grade-cabeca span{font-weight:900; color:#5a6b8c; font-size:14px}
+  .filtros{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .filtro{
+    border:3px solid var(--ink); background:var(--paper); border-radius:999px;
+    padding:7px 16px; font-weight:900; font-size:15px; box-shadow:0 4px 0 rgba(18,40,75,.9);
+    transition:transform .1s, background .1s;
+  }
+  .filtro:hover{transform:translateY(-2px)}
+  .filtro.ativo{background:var(--ink); color:var(--sun)}
+  .canais{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .canal-card{
+    position:relative; text-align:left; background:var(--paper);
+    border:3px solid var(--ink); border-radius:var(--radius); padding:14px;
+    box-shadow:var(--shadow); transition:transform .12s; overflow:hidden; width:100%;
+    display:flex; flex-direction:column;
+  }
+  .canal-card::before{
+    content:""; position:absolute; inset:0 0 auto 0; height:10px; background:var(--cor,#ccc);
+  }
+  .canal-card:hover{transform:translateY(-3px) rotate(-.4deg)}
+  .canal-card:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(18,40,75,.9)}
+  .canal-card.selecionado{background:#fff3cf; outline:4px solid var(--cor,#ccc); outline-offset:-4px}
+  .canal-card .linha-topo{display:flex; align-items:flex-start; justify-content:space-between; margin-top:6px}
+  .canal-card img{
+    width:64px; height:64px; border-radius:50%; object-fit:cover;
+    border:3px solid var(--ink); background:#fff;
+  }
+  .canal-card .num{
+    font-family:"Baloo 2"; font-weight:800; font-size:26px; color:#fff;
+    background:var(--cor,#888); border:3px solid var(--ink); border-radius:14px;
+    min-width:52px; text-align:center; padding:1px 6px; line-height:1.15;
+  }
+  .canal-card h3{
+    margin:10px 0 2px; font-family:"Baloo 2"; font-weight:800;
+    font-size:20px; line-height:1.12;
+  }
+  .canal-card .nome-canal{font-size:13.5px; font-weight:800; color:#5a6b8c; line-height:1.25; min-height:2.5em}
+  .canal-card .estado{margin-top:auto; padding-top:10px; display:flex; align-items:center; gap:7px; font-size:13px; font-weight:900}
+  .estado .dot{width:10px; height:10px; border-radius:50%; background:var(--coral); flex:none; animation:pulsa 1.4s infinite}
+  .estado.dormindo{color:#8494b3}
+  .estado.dormindo .dot{background:#b9c4da; animation:none}
+  .canal-card .estrela{
+    position:absolute; top:38px; right:12px; font-size:19px; line-height:1;
+    color:var(--sun); text-shadow:0 1px 0 var(--ink), 0 0 2px var(--ink);
+  }
+  .vazio{
+    grid-column:1/-1; text-align:center; padding:34px 18px; background:var(--paper);
+    border:3px dashed var(--ink); border-radius:var(--radius); font-weight:900; color:#5a6b8c;
+  }
+
+  .controle-remoto{
+    margin-top:16px; background:var(--ink); border:4px solid var(--ink);
+    border-radius:26px; padding:16px 18px; box-shadow:0 8px 0 rgba(18,40,75,.9);
+    display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .controle-remoto .texto{color:#fff; flex:1; min-width:170px}
+  .controle-remoto .texto strong{font-family:"Baloo 2"; font-size:20px; display:block; line-height:1.1}
+  .controle-remoto .texto span{font-size:13.5px; font-weight:800; color:#b9c8e4}
+  .teclado{display:grid; grid-template-columns:repeat(3,54px); gap:8px}
+  .tecla{
+    height:48px; border-radius:14px; border:3px solid #000;
+    background:var(--paper); font-family:"Baloo 2"; font-weight:800; font-size:20px;
+    box-shadow:0 4px 0 rgba(0,0,0,.6); transition:transform .08s;
+  }
+  .tecla:hover{transform:translateY(-2px)}
+  .tecla:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.6)}
+  .tecla.ok{background:var(--coral); color:#fff; font-size:17px}
+  .tecla.apagar{background:var(--sun)}
+
+  footer{
+    max-width:1280px; margin:0 auto; padding:26px 20px 40px;
+    font-size:14px; font-weight:800; color:#5a6b8c; line-height:1.55;
+  }
+  footer strong{color:var(--ink)}
+
+  @media (max-width:1020px){
+    main{grid-template-columns:1fr}
+    .palco{position:static}
+    .canais{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+  }
+  @media (max-width:560px){
+    header{padding:14px 14px 2px}
+    .topo-info{margin-left:0}
+    main{padding:12px 12px 4px; gap:18px}
+    .tv{padding:9px; border-radius:24px}
+    .tela{border-radius:14px}
+    .cartaz img{width:72px; height:72px}
+    .btn-assistir{font-size:19px; padding:10px 26px}
+    .btn-controle{width:48px; height:48px}
+    .dica-teclas{display:none}
+    .canais{grid-template-columns:1fr 1fr; gap:11px}
+    .canal-card{padding:12px}
+    .canal-card img{width:54px; height:54px}
+    .canal-card h3{font-size:18px}
+    footer{padding:20px 16px 34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ponto-vivo,.estado .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#" aria-label="TV Infantil, voltar ao topo">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="40" rx="9" fill="#ffcf3f" stroke="#12284b" stroke-width="3.5"/><path d="M22 5l10 13M42 5L32 18" stroke="#12284b" stroke-width="5" stroke-linecap="round"/><path d="M27 27l16 9-16 9z" fill="#ff5a5f"/></svg>
+    <span>
+      <span class="nome">TV <em>Infantil</em></span>
+      <span class="slogan" style="display:block">zapeia aí! desenho o dia todo</span>
+    </span>
+  </a>
+  <div class="topo-info">
+    <span class="pilula"><span class="ponto-vivo"></span><span id="resumo-vivo">canais ao vivo</span></span>
+    <span class="pilula">sem cadastro, é só apertar o play</span>
+  </div>
+</header>
+
+<main>
+  <section class="palco" aria-label="Televisão">
+    <div class="tv" id="tv">
+      <div class="tela" id="tela">
+        <div class="cartaz" id="cartaz"></div>
+        <div class="estatica" id="estatica"></div>
+        <div class="numero-canal" id="numero-canal"></div>
+      </div>
+      <div class="embaixo-tv">
+        <div class="agora">
+          <div class="rotulo" id="agora-rotulo">Na tela</div>
+          <div class="titulo" id="agora-titulo">Escolhe um canal</div>
+          <div class="canal" id="agora-canal">a grade tá logo ali do lado</div>
+        </div>
+        <div class="controle">
+          <button class="btn-controle" id="btn-anterior" aria-label="Canal anterior" title="Canal anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12284b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="btn-controle" id="btn-proximo" aria-label="Próximo canal" title="Próximo canal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12284b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-controle favorito" id="btn-favorito" aria-label="Guardar nos favoritos" title="Favorito">
+            <svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z" fill="none" stroke="#12284b" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn-controle" id="btn-tela-cheia" aria-label="Tela cheia" title="Tela cheia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12284b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="dica-teclas">No teclado: <kbd>←</kbd> <kbd>→</kbd> zapeia de canal, <kbd>1</kbd>–<kbd>9</kbd> digita o número, <kbd>F</kbd> tela cheia.</p>
+    <div class="controle-remoto" aria-label="Controle remoto">
+      <div class="texto">
+        <strong>Controle remoto</strong>
+        <span>Digita o número do canal igual na TV da sala. Canal 11 é a Bluey, canal 16 é Pokémon.</span>
+      </div>
+      <div class="teclado" id="teclado"></div>
+    </div>
+  </section>
+
+  <section aria-label="Grade de canais">
+    <div class="grade-cabeca">
+      <h2>Grade de canais</h2>
+      <span id="grade-resumo"></span>
+    </div>
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar canais"></div>
+    <div class="canais" id="canais"></div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Como funciona:</strong> cada canal é a live oficial do próprio desenho no YouTube, tocando aqui dentro sem precisar sair da TV. Se um canal estiver dormindo, é porque ele não está ao vivo naquele momento — volta mais tarde que ele acorda.</p>
+  <p>Grade conferida em 27/12/2026. Os desenhos, nomes e imagens pertencem aos seus respectivos canais e estúdios. Esta é uma TV de zapear, feita pra assistir juntinho.</p>
+</footer>
+
+<script>
+const CANAIS = [
+  {n:1,  nome:"Os Jovens Titãs em Ação", canal:"Cartoon Network Brasil", handle:"BRCartoonNetworkvideos",
+   channelId:"UC1toK6UDXwreacdepXYcyqA", videoId:"dSr19uee_Vk", cor:"#ff5a5f", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/hhI9d6V_KqaHujzYgVGIVIuYbnaJaLlXpgeHpzS6gdYn_Ztn3bPl5ZDnZYy0cyWbF58OOdiG=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Robin, Estelar, Mutano, Ravena e Ciborgue aprontando sem parar"},
+  {n:2,  nome:"Ben 10", canal:"Ben 10 Brasil", handle:"Ben10Brasil",
+   channelId:"UCL2n7VnndYlbq6wiz6bxl0Q", cor:"#22b573", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_l6fURr3NHoDdYPttoaYeFyzNQDMdA0T9lsdr38xu9IuV0=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Aventuras sem fim com o Omnitrix"},
+  {n:3,  nome:"Ursos sem Curso", canal:"Ursos sem Curso", handle:"UrsossemCursobr",
+   channelId:"UCY0GuWLnEfjbdtYx5gZ8i0A", cor:"#b07a45", cat:"risadas", aoVivo:false,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_nKOoPFXVL-MBhJGtWTw6J_ORPm0XgN_Iaal0_G39aIWA=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Pardo, Panda e Polar tentando se enturmar na cidade"},
+  {n:4,  nome:"Hora de Aventura", canal:"Hora de Aventura Brasil", handle:"HoradeAventuraBrasil",
+   channelId:"UCMHZYGeVSKFoN0b5nIBv0jQ", cor:"#4db6ff", cat:"aventura", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_mcZZ4yvXp_xx_dpUbGz9Z5szz8Yf-J3BzjxT9gauvRmQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Finn e Jake desbravando a Terra de Ooo"},
+  {n:5,  nome:"Clarêncio, o Otimista", canal:"Clarêncio Brasil", handle:"Clarenciobr",
+   channelId:"UC4iLkp0FFDLiAnj_CJLGysQ", cor:"#ffb020", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/MWWjv9vef54oseJyvfgICNVYo5dJ9jcy-ey4U-PMFMCj61r77tfoMcfkJqfzqt5BVIRsfofzSQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Amigos, família e mil histórias pra contar"},
+  {n:6,  nome:"As Meninas Superpoderosas", canal:"As Meninas Superpoderosas", handle:"AsMeninasSuperpoderosasBR",
+   channelId:"UCnB03VWWHmgG0SZJ0LK0R6g", cor:"#ff7ac6", cat:"acao", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_kqpdf3OfJefCyU50NcXRSr7XPdN6imqSF83vPbbWq4cBA=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Florzinha, Lindinha e Docinho salvando Townsville"},
+  {n:7,  nome:"Steven Universo", canal:"Steven Universo Brasil", handle:"stevenuniversobr",
+   channelId:"UC3IIbdGzO_8TqqNDzUR-gBg", cor:"#ff8fab", cat:"aventura", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/FF24rmSiihp9aoA-icMG1QLukGooGSZ8q3pW4oc9aG1gimHH-0JGHxHjMLVpK04qYhtehLKFTMA=s400-c-k-c0x00ffffff-no-rj",
+   passando:"As Crystal Gems e o coração gigante do Steven"},
+  {n:8,  nome:"O Incrível Mundo de Gumball", canal:"O Incrível Mundo de Gumball", handle:"oincrivelmundodegumball5598",
+   channelId:"UC0CNGfg_nO5ZnmWwhyQvQLg", cor:"#12b5a5", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/CfIe4VyPBRqV5_Lt83ymyv7e02skZZ-uePwKlD1kiNCvT29l_u981ES7ly9UDwVfuGJCHtwXbQ=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Elmore em caos com Gumball, Darwin e os Watterson"},
+  {n:9,  nome:"Pica-Pau", canal:"Pica-Pau em Português", handle:"PicaPau",
+   channelId:"UCiFg-2CjsG_xcSsHNjDeLpw", videoId:"VtpjL-JTyxw", cor:"#e63946", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/rby8gYASTYExwD2aXrVSPHDtPwcWuYV2CTu4n3QvEns4zSko_kz-09xqfGa7mBW042h6mtALfw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Maratona de episódios do pássaro mais maluco da TV"},
+  {n:10, nome:"Picolino", canal:"Pica-Pau em Português", handle:"PicaPau",
+   channelId:"UCiFg-2CjsG_xcSsHNjDeLpw", videoId:"cDY37TwKT2I", cor:"#5ec8e6", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/rby8gYASTYExwD2aXrVSPHDtPwcWuYV2CTu4n3QvEns4zSko_kz-09xqfGa7mBW042h6mtALfw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Maratona de férias com todos os episódios do Picolino"},
+  {n:11, nome:"Bluey", canal:"Bluey Português Brasil", handle:"blueyportuguesbrasil-canal",
+   channelId:"UCxTmdyNdj-s9t79UjVdLT_g", cor:"#3a86ff", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/NdfWZqt5BAGUi-wRfPHRDtLVXvlc4lvSymF3HyNOQ3jaTQcnm0Ngj72S8hZwzjPlxi8IWSq9Eyw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Episódios completos da Bluey, Bingo e família, 24 horas"},
+  {n:12, nome:"Miraculous Ladybug", canal:"Miraculous, As Aventuras de Ladybug", handle:"Miraculous_Ladybug_Brasil",
+   channelId:"UCBDEu1tO_K4CpfHJqo6jxmQ", cor:"#d90429", cat:"acao", aoVivo:false,
+   avatar:"https://yt3.ggpht.com/_m7yfcKb9Flt5tw2RqLmEASH-WtUtQozOcxMNrPQF85PTyFnMCinyv4IVrMaGkHZR_BUQFUazw=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Marinette e Adrien protegendo Paris"},
+  {n:13, nome:"Masha e o Urso", canal:"TaDaBoom Português", handle:"TaDaBoomBRAZIL",
+   channelId:"UCawMahIiRYOA8uzQMbDz5iQ", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/TyNqCnBLmBhrOCep-W4DjsEa9NZuXUzW7iVAXmpC4GZKxqlchfoVo_p7YBqSQP6Rw4ELNkmAxCo=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Todas as músicas e episódios da Masha e do Urso"},
+  {n:14, nome:"Discovery Kids", canal:"Discovery Kids Brasil", handle:"DiscoveryKidsBR",
+   channelId:"UCb7mSDa6UVj6ZEbvpd8_iyg", cor:"#7c5cff", cat:"pequeninos", aoVivo:false,
+   avatar:"https://yt3.ggpht.com/6dvWnagW8wfXPkf6nHVrzb7LhmfgFxTCpdStYEM8Ko8Ru9tfZVYEuQCDOL5g6ZNIb4K68Y48lBk=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Peppa, Mini Beat Power Rockers e a turma do Discovery Kids"},
+  {n:15, nome:"Talking Tom", canal:"Talking Tom & Friends Brasil", handle:"TalkingFriendsBR",
+   channelId:"UCY9xIaF8CIdS23e0W6nHAmg", cor:"#f4842c", cat:"risadas", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/ytc/AIdro_l_aiJXSwOXFa1a21XKVo99RFT4XF5X00q5nv_TdV7zDaE=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Megamaratona de histórias engraçadas do Tom e amigos"},
+  {n:16, nome:"Pokémon", canal:"Pokémon TV oficial", handle:"OfficialPokémonTV",
+   channelId:"UC8wrbl5viYtQmRUgdFdf4ew", videoId:"J9RPb7x8S1g", cor:"#ee1515", cat:"aventura", aoVivo:true,
+   avatar:"https://yt3.ggpht.com/f3GfWO7zlgLpIQLl2G_ujSZGKz6cWKzpfk8FcnddFtj5iELA0jcqCyP2UpdmB5giwdzRaNz0Dg=s400-c-k-c0x00ffffff-no-rj",
+   passando:"Episódios completos em português com Ash e Pikachu"}
+];
+
+const FILTROS = [
+  {id:"todos", rotulo:"Todos"},
+  {id:"vivo", rotulo:"Ao vivo agora"},
+  {id:"favoritos", rotulo:"★ Favoritos"},
+  {id:"pequeninos", rotulo:"Pra pequeninos"},
+  {id:"risadas", rotulo:"Risadas"},
+  {id:"acao", rotulo:"Ação"},
+  {id:"aventura", rotulo:"Aventura"}
+];
+
+const $ = id => document.getElementById(id);
+const tela = $("tela"), cartaz = $("cartaz"), estatica = $("estatica"), numeroCanal = $("numero-canal");
+let atual = null;          // canal selecionado
+let tocando = false;       // já apertou o play alguma vez
+let filtroAtual = "todos";
+let favoritos = new Set(JSON.parse(localStorage.getItem("tv-infantil-favoritos") || "[]"));
+let player = null, apiPronta = false, tentouFallback = false;
+
+const aoVivoTotal = CANAIS.filter(c => c.aoVivo).length;
+$("resumo-vivo").textContent = `${aoVivoTotal} de ${CANAIS.length} canais ao vivo`;
+$("grade-resumo").textContent = `${CANAIS.length} canais pra zapear`;
+
+/* ---------- grade ---------- */
+function montaFiltros(){
+  $("filtros").innerHTML = FILTROS.map(f =>
+    `<button class="filtro${f.id===filtroAtual?" ativo":""}" data-filtro="${f.id}">${f.rotulo}</button>`
+  ).join("");
+  document.querySelectorAll("[data-filtro]").forEach(b =>
+    b.addEventListener("click", () => { filtroAtual = b.dataset.filtro; montaFiltros(); montaGrade(); }));
+}
+
+function visivel(c){
+  if (filtroAtual === "todos") return true;
+  if (filtroAtual === "vivo") return c.aoVivo;
+  if (filtroAtual === "favoritos") return favoritos.has(c.n);
+  return c.cat === filtroAtual;
+}
+
+function montaGrade(){
+  const lista = CANAIS.filter(visivel);
+  $("canais").innerHTML = lista.length ? lista.map(c => `
+    <button class="canal-card${atual && atual.n===c.n ? " selecionado":""}" style="--cor:${c.cor}"
+            data-canal="${c.n}" aria-label="Canal ${c.n}, ${c.nome}, ${c.aoVivo ? "ao vivo" : "sem live agora"}">
+      ${favoritos.has(c.n) ? '<span class="estrela" aria-hidden="true">★</span>' : ""}
+      <span class="linha-topo">
+        <img src="${c.avatar}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="num">${c.n}</span>
+      </span>
+      <h3>${c.nome}</h3>
+      <span class="nome-canal">${c.canal}</span>
+      <span class="estado${c.aoVivo ? "" : " dormindo"}">
+        <span class="dot"></span>${c.aoVivo ? "AO VIVO agora" : "dormindo, sem live agora"}
+      </span>
+    </button>`).join("")
+    : `<div class="vazio">Nenhum canal aqui ainda.<br>Aperta a estrela num canal pra guardar ele nos favoritos.</div>`;
+  document.querySelectorAll("[data-canal]").forEach(b =>
+    b.addEventListener("click", () => seleciona(CANAIS.find(c => c.n == b.dataset.canal), true)));
+}
+
+/* ---------- player ---------- */
+function srcEmbed(c, forcaCanal){
+  const base = "https://www.youtube-nocookie.com/embed/";
+  const params = "autoplay=1&rel=0&playsinline=1&enablejsapi=1";
+  if (c.videoId && !forcaCanal) return `${base}${c.videoId}?${params}`;
+  return `${base}live_stream?channel=${c.channelId}&${params}`;
+}
+
+function mostraCartaz(c){
+  cartaz.style.background = `linear-gradient(150deg, ${c.cor} 0%, #12284b 130%)`;
+  cartaz.style.display = "flex";
+  if (c.aoVivo){
+    cartaz.innerHTML = `
+      <img src="${c.avatar}" alt="" referrerpolicy="no-referrer">
+      <h2>${c.nome}</h2>
+      <p>${c.passando}</p>
+      <button class="btn-assistir" id="btn-play">▶ Assistir agora</button>`;
+    $("btn-play").addEventListener("click", () => toca(c));
+  } else {
+    cartaz.innerHTML = `
+      <img src="${c.avatar}" alt="" referrerpolicy="no-referrer">
+      <h2>${c.nome} tá dormindo</h2>
+      <p>Esse canal não está ao vivo agora. Quer tentar mesmo assim ou zapear pra um que está passando?</p>
+      <button class="btn-assistir" id="btn-proximo-vivo">Zapear pra um ao vivo</button>
+      <button class="secundario" id="btn-tentar">tentar assistir mesmo assim</button>`;
+    $("btn-proximo-vivo").addEventListener("click", () => zapeia(1, true));
+    $("btn-tentar").addEventListener("click", () => toca(c));
+  }
+}
+
+function toca(c){
+  tocando = true;
+  tentouFallback = false;
+  cartaz.style.display = "none";
+  const antigo = tela.querySelector("iframe");
+  if (antigo) antigo.remove();
+  player = null;
+  const iframe = document.createElement("iframe");
+  iframe.id = "player-yt";
+  iframe.src = srcEmbed(c, false);
+  iframe.title = `${c.nome} ao vivo no YouTube`;
+  iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  tela.prepend(iframe);
+  if (apiPronta) ligaPlayer(c);
+}
+
+function ligaPlayer(c){
+  player = new YT.Player("player-yt", {
+    events: {
+      onError: () => {
+        // live específica acabou: cai pra live atual do canal
+        if (c.videoId && !tentouFallback){
+          tentouFallback = true;
+          const iframe = tela.querySelector("iframe");
+          if (iframe) iframe.src = srcEmbed(c, true);
+        } else if (atual === c) {
+          const iframe = tela.querySelector("iframe");
+          if (iframe) iframe.remove();
+          mostraCartaz({...c, aoVivo:false});
+        }
+      }
+    }
+  });
+}
+window.onYouTubeIframeAPIReady = () => { apiPronta = true; if (atual && tocando) ligaPlayer(atual); };
+const tagApi = document.createElement("script");
+tagApi.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(tagApi);
+
+function seleciona(c, comPlay){
+  atual = c;
+  localStorage.setItem("tv-infantil-ultimo-canal", c.n);
+  $("agora-rotulo").textContent = c.aoVivo ? `Canal ${c.n} · ao vivo` : `Canal ${c.n} · sem live agora`;
+  $("agora-titulo").textContent = c.nome;
+  $("agora-canal").textContent = `${c.canal} · ${c.passando}`;
+  $("btn-favorito").classList.toggle("ativo", favoritos.has(c.n));
+  numeroCanal.textContent = c.n;
+  numeroCanal.classList.add("mostra");
+  setTimeout(() => numeroCanal.classList.remove("mostra"), 1600);
+  estatica.classList.add("ligada");
+  setTimeout(() => estatica.classList.remove("ligada"), 320);
+  montaGrade();
+  if (comPlay && c.aoVivo) toca(c);
+  else mostraCartaz(c);
+  if (window.innerWidth <= 1020)
+    $("tv").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function zapeia(direcao, soAoVivo){
+  const lista = soAoVivo ? CANAIS.filter(c => c.aoVivo) : CANAIS;
+  let i = lista.findIndex(c => atual && c.n === atual.n);
+  i = (i + direcao + lista.length) % lista.length;
+  seleciona(lista[i], true);
+}
+
+$("btn-anterior").addEventListener("click", () => zapeia(-1, false));
+$("btn-proximo").addEventListener("click", () => zapeia(1, false));
+$("btn-favorito").addEventListener("click", () => {
+  if (!atual) return;
+  favoritos.has(atual.n) ? favoritos.delete(atual.n) : favoritos.add(atual.n);
+  localStorage.setItem("tv-infantil-favoritos", JSON.stringify([...favoritos]));
+  $("btn-favorito").classList.toggle("ativo", favoritos.has(atual.n));
+  montaGrade();
+});
+$("btn-tela-cheia").addEventListener("click", () => {
+  const tv = $("tv");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (tv.requestFullscreen) tv.requestFullscreen();
+});
+
+/* teclado e controle remoto: setas, número do canal, F */
+let bufferNumero = "", timerNumero = null;
+function vaiProNumero(){
+  clearTimeout(timerNumero);
+  const c = CANAIS.find(x => x.n == bufferNumero);
+  bufferNumero = "";
+  if (c) seleciona(c, true);
+  else numeroCanal.classList.remove("mostra");
+}
+function digitaNumero(d){
+  bufferNumero = (bufferNumero + d).slice(-2);
+  numeroCanal.textContent = bufferNumero;
+  numeroCanal.classList.add("mostra");
+  clearTimeout(timerNumero);
+  if (bufferNumero.length >= 2) timerNumero = setTimeout(vaiProNumero, 450);
+  else timerNumero = setTimeout(vaiProNumero, 1100);
+}
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") zapeia(1, false);
+  else if (e.key === "ArrowLeft") zapeia(-1, false);
+  else if (e.key.toLowerCase() === "f") $("btn-tela-cheia").click();
+  else if (/^[0-9]$/.test(e.key)) digitaNumero(e.key);
+});
+$("teclado").innerHTML =
+  [1,2,3,4,5,6,7,8,9].map(d => `<button class="tecla" data-digito="${d}" aria-label="Número ${d}">${d}</button>`).join("") +
+  `<button class="tecla apagar" id="tecla-apagar" aria-label="Apagar número">⌫</button>
+   <button class="tecla" data-digito="0" aria-label="Número 0">0</button>
+   <button class="tecla ok" id="tecla-ok">OK</button>`;
+document.querySelectorAll("[data-digito]").forEach(b =>
+  b.addEventListener("click", () => digitaNumero(b.dataset.digito)));
+$("tecla-ok").addEventListener("click", vaiProNumero);
+$("tecla-apagar").addEventListener("click", () => {
+  bufferNumero = bufferNumero.slice(0, -1);
+  numeroCanal.textContent = bufferNumero;
+  if (!bufferNumero) numeroCanal.classList.remove("mostra");
+});
+
+/* abre no último canal assistido, ou no primeiro ao vivo */
+montaFiltros();
+const ultimo = CANAIS.find(c => c.n == localStorage.getItem("tv-infantil-ultimo-canal"));
+seleciona(ultimo || CANAIS.find(c => c.aoVivo), false);
+</script>
+</body>
+</html>
