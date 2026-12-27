@@ -1,7 +1,7 @@
-# Kids Channel — zapeia aí!
+# Kids Channel — desenho o dia todo
 
 Uma TV de desenhos no navegador: os canais oficiais infantis do YouTube que ficam
-ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só zapear.
+ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só escolher e apertar o play.
 
 **No ar:** https://kids-channel.vercel.app
 
@@ -12,7 +12,7 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só za
 - Canal com live específica de um desenho dentro de um canal maior (Jovens Titãs
   no Cartoon Network, Picolino no Pica-Pau, Pokémon em português) entra pelo
   vídeo daquela live; se ela acabar, o player cai pra live atual do canal.
-- Canal sem live no momento aparece como "dormindo", com botão pra zapear pra
+- Canal sem live no momento aparece como "dormindo", com botão pra ir pra
   um canal ao vivo. Se ele voltar ao vivo, o site pega sozinho.
 - Favoritos e último canal ficam guardados no aparelho. Sem cadastro.
 
