@@ -65,7 +65,7 @@
     position:relative; aspect-ratio:16/9; background:#000; border-radius:18px;
     overflow:hidden;
   }
-  .tela iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+  .tela iframe,.tela video{position:absolute; inset:0; width:100%; height:100%; border:0; background:#000}
   .estatica{
     position:absolute; inset:0; z-index:5; pointer-events:none; opacity:0;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
@@ -484,10 +484,16 @@ function srcEmbed(c, forcaCanal){
   return `${base}live_stream?channel=${c.channelId}&${params}`;
 }
 
-function mostraCartaz(c){
-  const antigo = tela.querySelector("iframe");
+let hlsPlayer = null;
+function limpaTela(){
+  const antigo = tela.querySelector("iframe, video");
   if (antigo) antigo.remove();   // para o vídeo anterior, sem vazar áudio
+  if (hlsPlayer){ hlsPlayer.destroy(); hlsPlayer = null; }
   player = null;
+}
+
+function mostraCartaz(c){
+  limpaTela();
   cartaz.style.background = `linear-gradient(150deg, ${c.cor} 0%, #12284b 130%)`;
   cartaz.style.display = "flex";
   if (c.aoVivo){
@@ -513,9 +519,8 @@ function toca(c){
   tocando = true;
   tentouFallback = false;
   cartaz.style.display = "none";
-  const antigo = tela.querySelector("iframe");
-  if (antigo) antigo.remove();
-  player = null;
+  limpaTela();
+  if (c.hls){ tocaHls(c); return; }
   const iframe = document.createElement("iframe");
   iframe.id = "player-yt";
   iframe.src = srcEmbed(c, false);
@@ -525,6 +530,36 @@ function toca(c){
   iframe.referrerPolicy = "strict-origin-when-cross-origin";
   tela.prepend(iframe);
   if (apiPronta) ligaPlayer(c);
+}
+
+function tocaHls(c){
+  const video = document.createElement("video");
+  video.controls = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  tela.prepend(video);
+  const falhou = () => { if (atual === c){ limpaTela(); mostraCartaz({...c, aoVivo:false}); } };
+  video.addEventListener("error", falhou);
+  if (video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src = c.hls;
+  } else {
+    const liga = () => {
+      if (!window.Hls || !window.Hls.isSupported()){ falhou(); return; }
+      hlsPlayer = new window.Hls();
+      hlsPlayer.loadSource(c.hls);
+      hlsPlayer.attachMedia(video);
+      hlsPlayer.on(window.Hls.Events.ERROR, (ev, dados) => { if (dados.fatal) falhou(); });
+    };
+    if (window.Hls) liga();
+    else {
+      const tag = document.createElement("script");
+      tag.src = "https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js";
+      tag.onload = liga;
+      tag.onerror = falhou;
+      document.head.appendChild(tag);
+    }
+  }
+  video.play().catch(() => {});
 }
 
 function ligaPlayer(c){
@@ -631,6 +666,12 @@ $("tecla-apagar").addEventListener("click", () => {
 
 /* abre no último canal assistido, ou no primeiro ao vivo */
 montaFiltros();
+const testeHls = new URLSearchParams(location.search).get("hls");
+if (testeHls && /^https:\/\//.test(testeHls)){
+  CANAIS.push({n:99, nome:"Teste HLS", canal:"link m3u8 de teste", hls:testeHls,
+    cor:"#12284b", cat:"acao", aoVivo:true, avatar:"",
+    passando:"Testando se esse link m3u8 toca aqui dentro"});
+}
 const ultimo = CANAIS.find(c => c.n == (localStorage.getItem("kids-channel-ultimo-canal") || localStorage.getItem("tv-infantil-ultimo-canal")));
 seleciona(ultimo || CANAIS.find(c => c.aoVivo), false);
 </script>
