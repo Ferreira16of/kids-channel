@@ -36,6 +36,10 @@ ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só za
 | 14 | Discovery Kids | Discovery Kids Brasil | não |
 | 15 | Talking Tom | Talking Tom & Friends Brasil | sim |
 | 16 | Pokémon (em português) | Pokémon TV oficial | sim |
+| 17 | Adult Swim | Adult Swim Brasil | não |
+| 18 | Om Nom | Super Toons TV | sim |
+| 19 | Booba | Super Toons TV | sim |
+| 20 | Leo e Tig | Super Toons TV | sim |
 
 O canal do Pokémon tem três lives ao mesmo tempo, uma por idioma
 (português, inglês e espanhol). A grade sempre aponta pra live em português.
