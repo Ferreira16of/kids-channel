@@ -253,19 +253,29 @@
   @media (max-width:1020px){
     main{grid-template-columns:1fr}
     .palco{position:sticky; top:8px; z-index:20}
-    .canais{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+    .canais{grid-template-columns:repeat(3,1fr)}
+    .controle-remoto,.dica-teclas{display:none}
+    .btn-controle{width:56px; height:56px}
   }
   @media (max-width:560px){
-    header{padding:14px 14px 2px}
+    header{padding:10px 14px 0}
+    .logo .nome{font-size:26px}
+    .logo .slogan{font-size:13px}
     .topo-info{margin-left:0}
-    main{padding:12px 12px 4px; gap:18px}
-    .tv{padding:9px; border-radius:24px}
+    .topo-info .pilula:last-child{display:none}
+    main{padding:10px 12px 4px; gap:16px}
+    .palco{top:6px}
+    .tv{padding:8px; border-radius:22px}
     .tela{border-radius:14px}
-    .cartaz img{width:72px; height:72px}
-    .btn-assistir{font-size:19px; padding:10px 26px}
-    .btn-controle{width:48px; height:48px}
-    .dica-teclas{display:none}
+    .cartaz img{width:64px; height:64px}
+    .cartaz h2{font-size:26px}
+    .btn-assistir{font-size:22px; padding:14px 38px}
+    .embaixo-tv{gap:8px}
+    .agora .titulo{font-size:19px}
+    .controle{gap:6px}
+    .btn-controle{width:52px; height:52px; border-radius:15px}
     .canais{grid-template-columns:1fr 1fr; gap:11px}
+    .busca{padding:15px 20px; font-size:18px}
     .canal-card h3{font-size:18px; margin:8px 10px 0}
     .canal-card .nome-canal{margin:2px 10px 0}
     footer{padding:20px 16px 34px}
@@ -494,8 +504,7 @@ const CANAIS = [
   {n:28, nome:"Nick Jr.", canal:"Nick Jr. em Português", handle:"nickjrportugues",
    channelId:"UCxmK61Geo08axWQP_BPdvlw", cor:"#ff6700", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/xs_NHPdUbCntjif-I2CrITeu-voAwG3Gpn04MluTh3NlPBdNmvMUFq4_wzPU5jgYWNl_zK_OEA=s400-c-k-c0x00ffffff-no-rj",
-   passando:"PAW Patrol e os desenhos dos pequeninos da Nick Jr.",
-   foto:"https://i.ytimg.com/vi/GyCOZAXXi4c/hqdefault.jpg"},
+   passando:"Os desenhos dos pequeninos da Nick Jr., um atrás do outro"},
   {n:29, nome:"Pocoyo", canal:"Pocoyo Português Brasil", handle:"pocoyobrasil",
    channelId:"UCEnXFTwKRy4zSafAGPkooNA", videoId:"03ZNQ6ET_Bg", cor:"#29abe2", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/7OV-5xqFs1FgzoFR4SWwcfhaIMCe9rjjrv1ZIeiTILDTaIc_nQ1nvjAsnwGa-7hZXJd5pZexqgU=s400-c-k-c0x00ffffff-no-rj",
@@ -613,7 +622,7 @@ const CANAIS = [
   {n:54, nome:"Peppa Pig Músicas", canal:"Peppa Pig Canal de Música", handle:"PeppaPigMusicasParaCriancas",
    channelId:"UCNZKYIuXVgWmrqG5eRla4IA", videoId:"0f4GNwK12kA", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ZgkVOmhmxn4AsMT1wZwEuNpCy-cobpx3F6GcWt_OWDC8XTIHKD37jV0wOrrm6Rq39gkxFSbp=s400-c-k-c0x00ffffff-no-rj",
-   passando:"As músicas da Peppa pra cantar junto",
+   passando:"Só as músicas da Peppa, pra cantar junto",
    foto:"https://i.ytimg.com/vi/0f4GNwK12kA/hqdefault.jpg"}
 ];
 
