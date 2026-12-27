@@ -850,7 +850,7 @@ function seleciona(c, comPlay){
   localStorage.setItem("kids-channel-ultimo-canal", c.n);
   $("agora-rotulo").textContent = c.aoVivo ? `Canal ${c.n} · ao vivo` : `Canal ${c.n} · sem live agora`;
   $("agora-titulo").textContent = c.nome;
-  $("agora-canal").textContent = `${c.canal} · ${c.passando}`;
+  $("agora-canal").textContent = c.passando;
   $("btn-favorito").classList.toggle("ativo", favoritos.has(c.n));
   numeroCanal.textContent = c.n;
   numeroCanal.classList.add("mostra");
