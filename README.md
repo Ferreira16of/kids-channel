@@ -1,4 +1,4 @@
-# TV Infantil — zapeia aí!
+# Kids Channel — zapeia aí!
 
 Uma TV de desenhos no navegador: os canais oficiais infantis do YouTube que ficam
 ao vivo 24 horas, organizados numa grade numerada igual à TV da sala. É só zapear.
