@@ -194,8 +194,8 @@
   .canal-card:hover{transform:translateY(-3px) rotate(-.4deg)}
   .canal-card:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(18,40,75,.9)}
   .canal-card.selecionado{background:#fff3cf; outline:4px solid var(--cor,#ccc); outline-offset:-4px}
-  .canal-card .foto{position:relative; aspect-ratio:16/9; background:var(--cor,#ccc)}
-  .canal-card .foto img{width:100%; height:100%; object-fit:contain; display:block}
+  .canal-card .foto{display:block; position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; background:var(--cor,#ccc); flex:none}
+  .canal-card .foto img{width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block}
   .canal-card .num{
     position:absolute; top:8px; left:8px;
     font-family:"Baloo 2"; font-weight:800; font-size:22px; color:#fff;
