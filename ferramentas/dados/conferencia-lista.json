@@ -1,26 +1,65 @@
 [
  {
-  "handle": "babyaliveportugueseoficial",
-  "channel_id": "UCW5g4EWONTc1gtqN1K9hU4w",
-  "nome": "Baby Alive em Português Brasil - Canal Oficial",
-  "custom_url": "@babyaliveportugueseoficial",
-  "avatar": "https://yt3.ggpht.com/Pbe7d7pEz7gcBXUep7dO5RFyjwykmliRje-eVNSm4wThTM9mclM7YRgTqBy_muGoo7_dsYlD3w=s800-c-k-c0x00ffffff-no-rj",
-  "inscritos": "1670000",
-  "lives_recentes": [
-   {
-    "video_id": "veG9DCrq8Fk",
-    "titulo": "🔴 AO VIVO! Feliz Halloween com Baby Alive!👻 | 24/7 Desenhos animados infantis +vídeos de bebês #live",
-    "embed": true,
-    "dias": 58.7,
-    "vendo": "14"
-   },
-   {
-    "video_id": "htZI_DLqi24",
-    "titulo": "🔴 AO VIVO! Bebês e Monstros! 👹🎃| Baby Alive em Português Brasil | #live #português #animados",
-    "embed": true,
-    "dias": 58.7,
-    "vendo": "1"
-   }
-  ]
+  "handle": "angrybirds",
+  "channel_id": "UCYC2wjLop-S6Ld4raeoUVNA",
+  "nome": "Angry Birds",
+  "custom_url": "@angrybirds",
+  "avatar": "https://yt3.ggpht.com/bEPHEjqwTYIfyDvZ8WEP5pL3N_5Te_w505L1Ssj05BFsFpB0_7HwoV8Uba6ExYKbyaBQrVqGLg=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "10300000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "simonscatextra",
+  "channel_id": "UCE3pZOwArJXDOQjcQsiQT_w",
+  "nome": "Simon's Cat Extra",
+  "custom_url": "@simonscatextra",
+  "avatar": "https://yt3.ggpht.com/ytc/AIdro_mjmxMgLVIy5kwbtcstEOiUz6gC5NwBWx3T4WKHTAFtdAY=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "977000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "blueyportuguesbrasil-canal",
+  "channel_id": "UCxTmdyNdj-s9t79UjVdLT_g",
+  "nome": "Bluey Português Brasil - Canal Oficial",
+  "custom_url": "@blueyportuguesbrasil-canal",
+  "avatar": "https://yt3.ggpht.com/NdfWZqt5BAGUi-wRfPHRDtLVXvlc4lvSymF3HyNOQ3jaTQcnm0Ngj72S8hZwzjPlxi8IWSq9Eyw=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "4310000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "LuluzinhaWildbrain",
+  "channel_id": "UCv9NGc0M31y3L6CdF8ASvdA",
+  "nome": "Luluzinha - WildBrain",
+  "custom_url": "@luluzinhawildbrain",
+  "avatar": "https://yt3.ggpht.com/dFdiBROwdkkFtELlvWH7sx5CYHvbenJQvAoG3fDOvfbidicV0wn3GRZJfvb7A_uZT5xYKGuMWiA=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "325000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "Bebefinn_Portuguese",
+  "channel_id": "UCGrXp5w0eRzF0Bv_-ROtN-g",
+  "nome": "Bebefinn em Português - Canções Infantis",
+  "custom_url": "@bebefinn_portuguese",
+  "avatar": "https://yt3.ggpht.com/4qWGcVZbhUhZAdL7BIecx_ir3-xHP-hP8MvaYh8UXXIsFp-6pMuyfO9rCKhC69QDkHp-L5KYXMk=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "9310000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "pinkfong_portuguese",
+  "channel_id": "UCVSfuiPlQKVGAYrMp4ToHtg",
+  "nome": "Pinkfong, Bebê Tubarão! Canções para Crianças",
+  "custom_url": "@pinkfong_portuguese",
+  "avatar": "https://yt3.ggpht.com/qj4GXhI15zoaapuz8BqCtylh0phc_UD0pOClEKjLsD7CTVXs_hypF7oakaLEDQu9cR7sogr6EEs=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "13100000",
+  "lives_recentes": []
+ },
+ {
+  "handle": "pawpatrolportuguesbrasil",
+  "channel_id": "UCgukxHgi0zZXBHhuzksN54A",
+  "nome": "Patrulha Canina - PAW Patrol Portugues Brasil",
+  "custom_url": "@pawpatrolportuguesbrasil",
+  "avatar": "https://yt3.ggpht.com/nNvpJWWGDfca79LJ7EODGL6NfrD3hqOKepOd03zD_3pB1tE6Wkw8ofPoheBkzMqaUYVFuT7aV5U=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "201000",
+  "lives_recentes": []
  }
 ]
