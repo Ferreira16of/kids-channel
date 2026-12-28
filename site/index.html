@@ -321,7 +321,6 @@
             <span class="pilula-vivo">AO VIVO</span>
             <span class="espaco"></span>
             <button class="btn-tv" id="btn-som" aria-label="Ligar ou desligar o som"></button>
-            <button class="btn-tv" id="btn-tela-cheia" aria-label="Tela cheia"></button>
           </div>
         </div>
       </div>
@@ -706,7 +705,6 @@ const ICONES = {
   cheia: '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>'
 };
 $("btn-som").innerHTML = ICONES.som;
-$("btn-tela-cheia").innerHTML = ICONES.cheia;
 let timerControles = null;
 function acordaControles(){
   controlesTv.classList.add("mostra");
@@ -724,15 +722,11 @@ controlesTv.addEventListener("click", (e) => {
   setTimeout(() => $("flash-play").classList.remove("mostra"), 650);
   acordaControles();
 });
-$("btn-som").addEventListener("click", () => {
+$("btn-som").addEventListener("click", (e) => { e.stopPropagation();
   if (!player || !player.isMuted) return;
   if (player.isMuted()){ player.unMute(); $("btn-som").innerHTML = ICONES.som; }
   else { player.mute(); $("btn-som").innerHTML = ICONES.mudo; }
   acordaControles();
-});
-$("btn-tela-cheia").addEventListener("click", () => {
-  if (document.fullscreenElement) document.exitFullscreen();
-  else tela.requestFullscreen && tela.requestFullscreen();
 });
 
 function mostraCartaz(c){
@@ -893,7 +887,7 @@ document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === "ArrowRight") zapeia(1, false);
   else if (e.key === "ArrowLeft") zapeia(-1, false);
-  else if (e.key.toLowerCase() === "f") $("btn-tela-cheia").click();
+  else if (e.key.toLowerCase() === "f") $("btn-tela-cheia-baixo").click();
   else if (/^[0-9]$/.test(e.key)) digitaNumero(e.key);
 });
 $("teclado").innerHTML =
