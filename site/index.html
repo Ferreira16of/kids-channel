@@ -106,6 +106,8 @@
     position:absolute; inset:0; z-index:7; display:none;
   }
   .controles-tv.ativo{display:block}
+  .controles-tv::before{content:""; position:absolute; left:0; right:0; top:0; height:64px;
+    background:linear-gradient(rgba(10,20,40,.55),transparent); pointer-events:none}
   .controles-tv .barra{
     position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center;
     gap:10px; padding:12px 14px;
@@ -437,7 +439,7 @@ const CANAIS = [
    passando:"Ladybug e Cat Noir protegendo Paris",
    foto:"https://i.ytimg.com/vi/6vafZK7uzCk/hqdefault.jpg"},
   {n:13, nome:"Masha e o Urso", canal:"TaDaBoom Português", handle:"TaDaBoomBRAZIL",
-   channelId:"UCawMahIiRYOA8uzQMbDz5iQ", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
+   channelId:"UCawMahIiRYOA8uzQMbDz5iQ", videoId:"jwBEnoD4aZI", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/TyNqCnBLmBhrOCep-W4DjsEa9NZuXUzW7iVAXmpC4GZKxqlchfoVo_p7YBqSQP6Rw4ELNkmAxCo=s400-c-k-c0x00ffffff-no-rj",
    passando:"Masha brincando e o Urso cuidando dela",
    foto:"https://i.ytimg.com/vi/jwBEnoD4aZI/hqdefault.jpg"},
@@ -447,7 +449,7 @@ const CANAIS = [
    passando:"Luna perguntando e descobrindo coisas novas",
    foto:"https://i.ytimg.com/vi/VB3abqaeB2U/hqdefault.jpg"},
   {n:15, nome:"Talking Tom", canal:"Talking Tom & Friends Brasil", handle:"TalkingFriendsBR",
-   channelId:"UCY9xIaF8CIdS23e0W6nHAmg", cor:"#f4842c", cat:"risadas", aoVivo:true,
+   channelId:"UCY9xIaF8CIdS23e0W6nHAmg", videoId:"t4p8uMxhrzI", cor:"#f4842c", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_l_aiJXSwOXFa1a21XKVo99RFT4XF5X00q5nv_TdV7zDaE=s400-c-k-c0x00ffffff-no-rj",
    passando:"Tom e os amigos fazendo muita bagunça boa",
    foto:"https://i.ytimg.com/vi/t4p8uMxhrzI/hqdefault.jpg"},
@@ -457,7 +459,7 @@ const CANAIS = [
    passando:"Ash e Pikachu viajando e fazendo amigos",
    foto:"https://i.ytimg.com/vi/JkpCIXhBQlE/hqdefault.jpg"},
   {n:17, nome:"Adult Swim", canal:"Adult Swim Brasil", handle:"AdultSwim_Brasil",
-   channelId:"UC-3Yga21yZm0_XzXBCohgMQ", cor:"#111111", cat:"grandinhos", aoVivo:true,
+   channelId:"UC-3Yga21yZm0_XzXBCohgMQ", videoId:"gI3EnQNIE7E", cor:"#111111", cat:"grandinhos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ocA0rORWm4a3rOZocvxBrtKZ9jFSfa88n2wqf-kKeMZt0oC1j0oCy-R7PRbbdOD8dRzhjnyjDQ=s400-c-k-c0x00ffffff-no-rj",
    passando:"Desenhos pros grandinhos, pra ver depois",
    foto:"https://i.ytimg.com/vi/gI3EnQNIE7E/hqdefault.jpg"},
@@ -482,17 +484,17 @@ const CANAIS = [
    passando:"Garfield comendo, dormindo e aprontando",
    foto:"https://i.ytimg.com/vi/o_gom5ODHjs/hqdefault.jpg"},
   {n:23, nome:"Ben e Holly", canal:"Ben e Holly em Português", handle:"BenEHollyPortugues",
-   channelId:"UCtfoEVSgFIPPoUIwwT9t0pA", cor:"#e75480", cat:"pequeninos", aoVivo:true,
+   channelId:"UCtfoEVSgFIPPoUIwwT9t0pA", videoId:"UrSOGf15VAk", cor:"#e75480", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_n8eGua7nueAVCFZPnSnywnSTeJr87xZgNUTU2TNZ6Fcg=s400-c-k-c0x00ffffff-no-rj",
    passando:"Ben e Holly brincando no Pequeno Reino",
    foto:"https://i.ytimg.com/vi/aX6HhLDeU5c/hqdefault.jpg"},
   {n:24, nome:"Peppa Pig", canal:"Peppa Pig em Português", handle:"PeppaPigPortuguesOficial",
-   channelId:"UCvD9GB-E4q_TuMpwUtFBhLA", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
+   channelId:"UCvD9GB-E4q_TuMpwUtFBhLA", videoId:"k1_dzd4nkPk", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_lQqGLNYnTcjLsD-Hy0iXMofx095d2taGFBdsNEpQT4fjo=s400-c-k-c0x00ffffff-no-rj",
    passando:"Peppa e George brincando com a família",
    foto:"https://i.ytimg.com/vi/hzyaBKd5DR4/hqdefault.jpg"},
   {n:25, nome:"PJ Masks", canal:"PJ Masks em Português", handle:"PJMasksemPortugues",
-   channelId:"UC6RA9q6uVGJpe4QcS3UmGmg", cor:"#2743c7", cat:"acao", aoVivo:true,
+   channelId:"UC6RA9q6uVGJpe4QcS3UmGmg", videoId:"tYh7BFV5FAo", cor:"#2743c7", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/4mlmdRBHIp6eWsPEG_rWsY2mooBzJMt08Sk5kBXfWkCbBBVmk55jNxXCx7_KFyOW2ftM4hbYGw=s400-c-k-c0x00ffffff-no-rj",
    passando:"Três amiguinhos virando heróis de pijama",
    foto:"https://i.ytimg.com/vi/tYh7BFV5FAo/hqdefault.jpg"},
@@ -502,7 +504,7 @@ const CANAIS = [
    passando:"Lulu e a turma brincando e aprontando",
    foto:"https://i.ytimg.com/vi/UtWzsYWR9VY/hqdefault.jpg"},
   {n:27, nome:"44 Gatos", canal:"44 Gatos em Português", handle:"44GatosPT",
-   channelId:"UCBBRfLViKkdj-9-se98oAaw", cor:"#ff9f1c", cat:"pequeninos", aoVivo:true,
+   channelId:"UCBBRfLViKkdj-9-se98oAaw", videoId:"LwtUl6Sxxkc", cor:"#ff9f1c", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/fvEkDSkRY3m2W6PEKeevsTFmS64YnAOfzWSwOljVPRTf3-ZUP55EKUfVV6R5QVeCECKw2q1vyA=s400-c-k-c0x00ffffff-no-rj",
    passando:"Quatro gatinhos tocando música e ajudando os amigos",
    foto:"https://i.ytimg.com/vi/LwtUl6Sxxkc/hqdefault.jpg"},
@@ -526,11 +528,11 @@ const CANAIS = [
    passando:"Duas larvinhas famintas aprontando muito",
    foto:"https://i.ytimg.com/vi/JjCCeChnuac/hqdefault.jpg"},
   {n:33, nome:"Sunny Bunnies", canal:"Sunny Bunnies", handle:"sunnybunnies",
-   channelId:"UCHyeWVPbdJNWNxdlsKl3IYA", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
+   channelId:"UCHyeWVPbdJNWNxdlsKl3IYA", videoId:"MVe46XXAtRs", cor:"#ff70a6", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/pCuFZ_58qlyBk10njauuZlILI9LY2c6hh_e10Wa-B00LE1Dr-W5kgCTFnk2QO4BxJsfh3G8cQw=s400-c-k-c0x00ffffff-no-rj",
    passando:"Coelhinhos coloridos brincando e aprontando"},
   {n:34, nome:"Morphle", canal:"Morphle em Português", handle:"morphlebrasil",
-   channelId:"UCx_FwaFL_n95xOF31LKS77A", cor:"#e75480", cat:"pequeninos", aoVivo:true,
+   channelId:"UCx_FwaFL_n95xOF31LKS77A", videoId:"gBSul3p21x0", cor:"#e75480", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/XfR6nPYM0czmgrEwtr6ialVkKew-7n3EZez_t1nOZsF0IG_HL7F66aSJtXfxhdzyLg_BDcz89A=s400-c-k-c0x00ffffff-no-rj",
    passando:"Morphle virando tudo que a Mila imagina"},
   {n:35, nome:"Oggy e as Baratas", canal:"Oggy", handle:"oggy",
@@ -580,7 +582,7 @@ const CANAIS = [
    passando:"Boris e Rufus aprontando juntinhos",
    foto:"https://i.ytimg.com/vi/rjr8PhRfSFA/hqdefault.jpg"},
   {n:45, nome:"Transformers Rescue Bots", canal:"Transformers para Crianças", handle:"transformerscriancasoficial",
-   channelId:"UCnyDp6y5HPtp0jdgnDlmdAw", cor:"#ee1515", cat:"acao", aoVivo:true,
+   channelId:"UCnyDp6y5HPtp0jdgnDlmdAw", videoId:"N4NGi3NO36c", cor:"#ee1515", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ZI3aZf3I_UnvkWplyk_ZKclH6MinQgkZfgc6_LFxOykftmZABwcx-GX0Y-x7j9YZe21nZ6QZTQ=s400-c-k-c0x00ffffff-no-rj",
    passando:"Robôs bonzinhos salvando o dia"},
   {n:46, nome:"Octonautas", canal:"Octonautas", handle:"octonautas",
@@ -676,7 +678,7 @@ function montaGrade(){
 /* ---------- player ---------- */
 function srcEmbed(c, forcaCanal){
   const base = "https://www.youtube-nocookie.com/embed/";
-  const params = "autoplay=1&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&iv_load_policy=3&disablekb=1";
+  const params = "autoplay=1&rel=0&playsinline=1&enablejsapi=1&controls=0&modestbranding=1&rel=0&fs=0&cc_load_policy=0&playsinline=1&iv_load_policy=3&disablekb=1";
   if (c.videoId && !forcaCanal) return `${base}${c.videoId}?${params}`;
   return `${base}live_stream?channel=${c.channelId}&${params}`;
 }
