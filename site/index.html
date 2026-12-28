@@ -834,6 +834,19 @@ document.head.appendChild(tagApi);
 
 function seleciona(c, comPlay){
   atual = c;
+  if ("mediaSession" in navigator){
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: `${c.nome} · Canal ${c.n}`,
+      artist: "Kids Channel",
+      album: "Desenho o dia todo, é só escolher",
+      artwork: [{src: new URL(c.foto || c.avatar, location.href).href, sizes: "512x512", type: "image/jpeg"}]
+    });
+    navigator.mediaSession.setActionHandler("previoustrack", () => zapeia(-1, false));
+    navigator.mediaSession.setActionHandler("nexttrack", () => zapeia(1, false));
+    navigator.mediaSession.setActionHandler("play", () => player && player.playVideo && player.playVideo());
+    navigator.mediaSession.setActionHandler("pause", () => player && player.pauseVideo && player.pauseVideo());
+  }
+  document.title = `${c.nome} ao vivo · Kids Channel`;
   localStorage.setItem("kids-channel-ultimo-canal", c.n);
   $("agora-rotulo").textContent = c.aoVivo ? `Canal ${c.n} · ao vivo` : `Canal ${c.n} · sem live agora`;
   $("agora-titulo").textContent = c.nome;
