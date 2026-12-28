@@ -8,6 +8,7 @@ atual da main e move a ref. A Vercel publica sozinha a partir do push.
 Nenhum token aparece aqui: a credencial registrada custom.github-api entra
 como substituto pelo cofre, igual ao cliente oficial dela.
 """
+import base64
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from client import request  # noqa: E402
 
 REPO = "/repos/Ferreira16of/kids-channel"
 RAIZ = Path(__file__).resolve().parent.parent
-PADROES = ["README.md", "PLANEJAMENTO*.md", ".gitignore", "site/*", "ferramentas/*.py",
+PADROES = ["README.md", "PLANEJAMENTO*.md", ".gitignore", "site/*", "site/fotos/*", "ferramentas/*.py",
            "ferramentas/dados/*"]
 
 
@@ -42,12 +43,18 @@ def main():
     base_tree = commit["tree"]["sha"]
 
     lista = arquivos()
-    arvore = [{
-        "path": caminho,
-        "mode": "100644",
-        "type": "blob",
-        "content": (RAIZ / caminho).read_text(encoding="utf-8"),
-    } for caminho in lista]
+    arvore = []
+    for caminho in lista:
+        dados = (RAIZ / caminho).read_bytes()
+        try:
+            arvore.append({"path": caminho, "mode": "100644", "type": "blob",
+                           "content": dados.decode("utf-8")})
+        except UnicodeDecodeError:
+            status, blob = request("POST", f"{REPO}/git/blobs",
+                {"content": base64.b64encode(dados).decode(), "encoding": "base64"})
+            assert status == 201, f"blob {caminho}: HTTP {status}"
+            arvore.append({"path": caminho, "mode": "100644", "type": "blob",
+                           "sha": blob["sha"]})
     status, nova_arvore = request(
         "POST", f"{REPO}/git/trees",
         {"base_tree": base_tree, "tree": arvore})
