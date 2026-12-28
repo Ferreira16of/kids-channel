@@ -341,7 +341,7 @@
           <button class="btn-controle favorito" id="btn-favorito" aria-label="Guardar nos favoritos" title="Favorito">
             <svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.7-4.2 4 1.1 5.6L12 16.4l-5.1 2.7L8 13.5 3.8 9.5l5.7-.7z" fill="none" stroke="#12284b" stroke-width="2.2" stroke-linejoin="round"/></svg>
           </button>
-          <button class="btn-controle" id="btn-tela-cheia" aria-label="Tela cheia" title="Tela cheia">
+          <button class="btn-controle" id="btn-tela-cheia-baixo" aria-label="Tela cheia" title="Tela cheia">
             <svg viewBox="0 0 24 24" fill="none" stroke="#12284b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
         </div>
@@ -459,13 +459,8 @@ const CANAIS = [
    avatar:"https://yt3.ggpht.com/ocA0rORWm4a3rOZocvxBrtKZ9jFSfa88n2wqf-kKeMZt0oC1j0oCy-R7PRbbdOD8dRzhjnyjDQ=s400-c-k-c0x00ffffff-no-rj",
    passando:"A faixa dos grandinhos, pra quando a criançada dorme",
    foto:"https://i.ytimg.com/vi/gI3EnQNIE7E/hqdefault.jpg"},
-  {n:18, nome:"Om Nom", canal:"Super Toons TV", handle:"supertoonstv-BR",
-   channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"xL_rwZDRt78", cor:"#58b531", cat:"pequeninos", aoVivo:true,
-   avatar:"https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s400-c-k-c0x00ffffff-no-rj",
-   passando:"As histórias do Om Nom, o monstrinho verde que só pensa em doce",
-   foto:"https://i.ytimg.com/vi/j3K8VcOHdQI/hqdefault.jpg"},
   {n:19, nome:"Booba", canal:"Super Toons TV", handle:"supertoonstv-BR",
-   channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"08Na2fwMq9w", cor:"#f2b705", cat:"pequeninos", aoVivo:true,
+   channelId:"UCw8lDb58abNexUg4jLGec_A", videoId:"S0L8XaOvm90", cor:"#f2b705", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s400-c-k-c0x00ffffff-no-rj",
    passando:"Booba explorando o mundo sem falar uma palavra",
    foto:"https://i.ytimg.com/vi/08Na2fwMq9w/hqdefault.jpg"},
@@ -601,11 +596,6 @@ const CANAIS = [
    avatar:"https://yt3.ggpht.com/ytc/AIdro_nzLGipjsKHMftVYEDE9AbMCa50y4YKbWCdy04TlRwd0Q=s400-c-k-c0x00ffffff-no-rj",
    passando:"Futebol com Shakes e o time Supa Strikas",
    foto:"https://i.ytimg.com/vi/YBdHZK3o34o/hqdefault.jpg"},
-  {n:48, nome:"Looney Tunes", canal:"Warner Bros. Classics", handle:"warnerbrosclassics",
-   channelId:"UCU0rIMU3k_AsVA8d6N1B03w", videoId:"r8QXCywzVVI", cor:"#f2b705", cat:"risadas", aoVivo:true,
-   avatar:"https://yt3.ggpht.com/JOvzkGdAPjs3wI_hSWNiqxywv7I9euiefaXDvDS_jC43bjB0_8DOf2Hq-KW_szFafB3134hl=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Pernalonga, Patolino e a turma clássica",
-   foto:"https://i.ytimg.com/vi/r8QXCywzVVI/hqdefault.jpg"},
   {n:49, nome:"Tom e Jerry", canal:"Boomerang UK", handle:"boomeranguk",
    channelId:"UCmst562fALOY2cKb4IFgqEg", videoId:"3GKlKy0Vilg", cor:"#8494b3", cat:"risadas", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ytc/AIdro_m1DN9gzRGZFKbJ7lTrRaPntkpo8B5byefszt90NApk9qQ=s400-c-k-c0x00ffffff-no-rj",
@@ -624,10 +614,6 @@ const CANAIS = [
    channelId:"UCYC2wjLop-S6Ld4raeoUVNA", cor:"#ee1515", cat:"acao", aoVivo:true,
    avatar:"https://yt3.ggpht.com/bEPHEjqwTYIfyDvZ8WEP5pL3N_5Te_w505L1Ssj05BFsFpB0_7HwoV8Uba6ExYKbyaBQrVqGLg=s400-c-k-c0x00ffffff-no-rj",
    passando:"Os passarinhos bravos contra os porcos"},
-  {n:53, nome:"Popeye", canal:"Popeye and Friends", handle:"popeyeandfriendsofficial",
-   channelId:"UCqvXAiNyn8pd9SVPclWfJTg", cor:"#2a9d8f", cat:"risadas", aoVivo:true,
-   avatar:"https://yt3.ggpht.com/ytc/AIdro_lS_BCPGuxZz3gPn8U7SZhjlonQKaQjdBbKx-A6G1AVNQ=s400-c-k-c0x00ffffff-no-rj",
-   passando:"Popeye, Olivia e o espinafre que dá força"},
   {n:54, nome:"Peppa Pig Músicas", canal:"Peppa Pig Canal de Música", handle:"PeppaPigMusicasParaCriancas",
    channelId:"UCNZKYIuXVgWmrqG5eRla4IA", videoId:"0f4GNwK12kA", cor:"#ff8fab", cat:"pequeninos", aoVivo:true,
    avatar:"https://yt3.ggpht.com/ZgkVOmhmxn4AsMT1wZwEuNpCy-cobpx3F6GcWt_OWDC8XTIHKD37jV0wOrrm6Rq39gkxFSbp=s400-c-k-c0x00ffffff-no-rj",
@@ -880,11 +866,12 @@ $("btn-favorito").addEventListener("click", () => {
   $("btn-favorito").classList.toggle("ativo", favoritos.has(atual.n));
   montaGrade();
 });
-$("btn-tela-cheia").addEventListener("click", () => {
+function alternaTelaCheia(){
   const tv = $("tv");
   if (document.fullscreenElement) document.exitFullscreen();
-  else if (tv.requestFullscreen) tv.requestFullscreen();
-});
+  else if (tv.requestFullscreen) tv.requestFullscreen().catch(() => tela.requestFullscreen && tela.requestFullscreen());
+}
+$("btn-tela-cheia-baixo").addEventListener("click", alternaTelaCheia);
 
 /* teclado e controle remoto: setas, número do canal, F */
 let bufferNumero = "", timerNumero = null;
