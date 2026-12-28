@@ -834,7 +834,7 @@ document.head.appendChild(tagApi);
 
 function seleciona(c, comPlay){
   atual = c;
-  if ("mediaSession" in navigator){
+  const poeCapa = () => { if ("mediaSession" in navigator){
     navigator.mediaSession.metadata = new MediaMetadata({
       title: `${c.nome} · Canal ${c.n}`,
       artist: "Kids Channel",
@@ -845,7 +845,11 @@ function seleciona(c, comPlay){
     navigator.mediaSession.setActionHandler("nexttrack", () => zapeia(1, false));
     navigator.mediaSession.setActionHandler("play", () => player && player.playVideo && player.playVideo());
     navigator.mediaSession.setActionHandler("pause", () => player && player.pauseVideo && player.pauseVideo());
-  }
+    navigator.mediaSession.playbackState = "playing";
+  } };
+  poeCapa();
+  clearInterval(window._capaTimer);
+  window._capaTimer = setInterval(poeCapa, 4000);
   document.title = `${c.nome} ao vivo · Kids Channel`;
   localStorage.setItem("kids-channel-ultimo-canal", c.n);
   $("agora-rotulo").textContent = c.aoVivo ? `Canal ${c.n} · ao vivo` : `Canal ${c.n} · sem live agora`;
