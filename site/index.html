@@ -118,6 +118,8 @@
     font-size:13px; letter-spacing:.08em; padding:4px 12px; border-radius:999px;
   }
   .controles-tv .espaco{flex:1}
+  #volume{width:110px; accent-color:var(--sun); cursor:pointer}
+  @media (max-width:560px){ #volume{width:84px} }
   .btn-tv{
     width:46px; height:46px; border-radius:50%; border:3px solid #fff;
     background:rgba(18,40,75,.75); color:#fff; display:grid; place-items:center;
@@ -321,6 +323,7 @@
             <span class="pilula-vivo">AO VIVO</span>
             <span class="espaco"></span>
             <button class="btn-tv" id="btn-som" aria-label="Ligar ou desligar o som"></button>
+            <input type="range" id="volume" min="0" max="100" value="100" aria-label="Volume">
           </div>
         </div>
       </div>
@@ -712,6 +715,16 @@ controlesTv.addEventListener("click", (e) => {
   setTimeout(() => $("flash-play").classList.remove("mostra"), 650);
   acordaControles();
 });
+$("volume").addEventListener("input", (e) => {
+  e.stopPropagation();
+  if (!player || !player.setVolume) return;
+  const v = Number(e.target.value);
+  player.setVolume(v);
+  if (v === 0){ player.mute(); $("btn-som").innerHTML = ICONES.mudo; }
+  else { player.unMute(); $("btn-som").innerHTML = ICONES.som; }
+  acordaControles();
+});
+$("volume").addEventListener("click", (e) => e.stopPropagation());
 $("btn-som").addEventListener("click", (e) => { e.stopPropagation();
   if (!player || !player.isMuted) return;
   if (player.isMuted()){ player.unMute(); $("btn-som").innerHTML = ICONES.som; }
