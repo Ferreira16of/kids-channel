@@ -1,32 +1,25 @@
 [
  {
-  "handle": "supertoonstv-BR",
-  "channel_id": "UCw8lDb58abNexUg4jLGec_A",
-  "nome": "Super Toons TV em Português Brasileiro",
-  "custom_url": "@supertoonstv-br",
-  "avatar": "https://yt3.ggpht.com/ytc/AIdro_kEEIJW_b_nxJBh_aHMgratHZ7myMKdorDi11oV3KfHBIU=s800-c-k-c0x00ffffff-no-rj",
-  "inscritos": "4350000",
+  "handle": "babyaliveportugueseoficial",
+  "channel_id": "UCW5g4EWONTc1gtqN1K9hU4w",
+  "nome": "Baby Alive em Português Brasil - Canal Oficial",
+  "custom_url": "@babyaliveportugueseoficial",
+  "avatar": "https://yt3.ggpht.com/Pbe7d7pEz7gcBXUep7dO5RFyjwykmliRje-eVNSm4wThTM9mclM7YRgTqBy_muGoo7_dsYlD3w=s800-c-k-c0x00ffffff-no-rj",
+  "inscritos": "1670000",
   "lives_recentes": [
    {
-    "video_id": "S0L8XaOvm90",
-    "titulo": "🔴 AO VIVO: Booba - Aventuras Salvando o Natal! 🎄🎅 ⭐ Desenhos Animados",
+    "video_id": "veG9DCrq8Fk",
+    "titulo": "🔴 AO VIVO! Feliz Halloween com Baby Alive!👻 | 24/7 Desenhos animados infantis +vídeos de bebês #live",
     "embed": true,
-    "dias": 0.1,
-    "vendo": "65"
+    "dias": 58.7,
+    "vendo": "14"
    },
    {
-    "video_id": "O52aeWWbhQY",
-    "titulo": "🔴 AO VIVO 🤣 Melhores Episódios de Talking Tom Shorts 🐱 Maratona Sem Parar",
+    "video_id": "htZI_DLqi24",
+    "titulo": "🔴 AO VIVO! Bebês e Monstros! 👹🎃| Baby Alive em Português Brasil | #live #português #animados",
     "embed": true,
-    "dias": 0.1,
-    "vendo": "35"
-   },
-   {
-    "video_id": "RGbIrJExVLQ",
-    "titulo": "Talking Tom LIVE  ⭐  Histórias engraçadas dos amigos  ⭐  Desenhos Animados",
-    "embed": true,
-    "dias": 13.7,
-    "vendo": "77"
+    "dias": 58.7,
+    "vendo": "1"
    }
   ]
  }
