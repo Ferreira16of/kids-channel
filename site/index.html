@@ -771,7 +771,7 @@ function toca(c){
   iframe.id = "player-yt";
   iframe.src = srcEmbed(c, false);
   iframe.title = `${c.nome} ao vivo no YouTube`;
-  iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = "strict-origin-when-cross-origin";
   tela.prepend(iframe);
@@ -867,9 +867,8 @@ $("btn-favorito").addEventListener("click", () => {
   montaGrade();
 });
 function alternaTelaCheia(){
-  const tv = $("tv");
   if (document.fullscreenElement) document.exitFullscreen();
-  else if (tv.requestFullscreen) tv.requestFullscreen().catch(() => tela.requestFullscreen && tela.requestFullscreen());
+  else if (tela.requestFullscreen) tela.requestFullscreen().catch(() => document.documentElement.requestFullscreen());
 }
 $("btn-tela-cheia-baixo").addEventListener("click", alternaTelaCheia);
 
