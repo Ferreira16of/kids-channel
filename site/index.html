@@ -164,7 +164,7 @@
   .btn-controle.favorito{background:#fff}
   .btn-controle.favorito.ativo{background:var(--coral)}
   .btn-controle.favorito.ativo svg path{fill:#fff}
-  .dica-teclas{margin:12px 4px 0; font-size:13.5px; font-weight:800; color:#5a6b8c}
+  .dica-teclas{margin:14px 6px 2px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; line-height:1.6; font-size:13.5px; font-weight:800; color:#5a6b8c}
   .dica-teclas kbd{
     background:var(--paper); border:2px solid var(--ink); border-bottom-width:4px;
     border-radius:7px; padding:0 7px; font-family:inherit; font-weight:900; font-size:12.5px;
@@ -264,7 +264,7 @@
     main{grid-template-columns:1fr}
     .palco{position:sticky; top:8px; z-index:20}
     .canais{grid-template-columns:repeat(3,1fr)}
-    .controle-remoto,.dica-teclas{display:none}
+    .dica-teclas{display:none}
     .btn-controle{width:56px; height:56px}
   }
   @media (max-width:560px){
@@ -298,6 +298,7 @@
     .ponto-vivo,.estado .dot{animation:none}
     html{scroll-behavior:auto}
   }
+  @media (max-width:1440px){ .dica-teclas{display:none} }
 </style>
 </head>
 <body>
@@ -356,13 +357,6 @@
       </div>
     </div>
     <p class="dica-teclas">No teclado: <kbd>←</kbd> <kbd>→</kbd> troca de canal, <kbd>1</kbd>–<kbd>9</kbd> digita o número, <kbd>F</kbd> tela cheia.</p>
-    <div class="controle-remoto" aria-label="Controle remoto">
-      <div class="texto">
-        <strong>Controle remoto</strong>
-        <span>Digita o número do canal igual na TV da sala. Canal 11 é a Bluey, canal 16 é Pokémon.</span>
-      </div>
-      <div class="teclado" id="teclado"></div>
-    </div>
   </section>
 
   <section aria-label="Todos os canais">
@@ -616,13 +610,11 @@ const CANAIS = [
 
 const FILTROS = [
   {id:"todos", rotulo:"Todos"},
-  {id:"vivo", rotulo:"Passando agora"},
   {id:"favoritos", rotulo:"★ Favoritos"},
   {id:"pequeninos", rotulo:"Pra pequeninos"},
   {id:"risadas", rotulo:"Risadas"},
   {id:"acao", rotulo:"Ação"},
-  {id:"aventura", rotulo:"Aventura"},
-  {id:"grandinhos", rotulo:"Pra grandinhos"}
+  {id:"aventura", rotulo:"Aventura"}
 ];
 
 const $ = id => document.getElementById(id);
@@ -913,19 +905,6 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") zapeia(-1, false);
   else if (e.key.toLowerCase() === "f") $("btn-tela-cheia-baixo").click();
   else if (/^[0-9]$/.test(e.key)) digitaNumero(e.key);
-});
-$("teclado").innerHTML =
-  [1,2,3,4,5,6,7,8,9].map(d => `<button class="tecla" data-digito="${d}" aria-label="Número ${d}">${d}</button>`).join("") +
-  `<button class="tecla apagar" id="tecla-apagar" aria-label="Apagar número">⌫</button>
-   <button class="tecla" data-digito="0" aria-label="Número 0">0</button>
-   <button class="tecla ok" id="tecla-ok">OK</button>`;
-document.querySelectorAll("[data-digito]").forEach(b =>
-  b.addEventListener("click", () => digitaNumero(b.dataset.digito)));
-$("tecla-ok").addEventListener("click", vaiProNumero);
-$("tecla-apagar").addEventListener("click", () => {
-  bufferNumero = bufferNumero.slice(0, -1);
-  numeroCanal.textContent = bufferNumero;
-  if (!bufferNumero) numeroCanal.classList.remove("mostra");
 });
 
 /* abre no último canal assistido, ou no primeiro ao vivo */
