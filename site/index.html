@@ -206,20 +206,20 @@
   .canal-card.selecionado{background:#fff3cf; outline:4px solid var(--cor,#ccc); outline-offset:-4px}
   .canal-card .foto{display:block; position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:var(--cor,#ccc); flex:none}
   .canal-card .foto img{width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block}
+  .canal-card .selos{display:flex; align-items:center; gap:8px; margin:10px 12px 0}
   .canal-card .num{
-    position:absolute; top:8px; left:8px;
     font-family:"Baloo 2"; font-weight:800; font-size:15px; color:#fff;
     background:var(--cor,#888); border:3px solid var(--ink); border-radius:13px;
     min-width:46px; text-align:center; padding:2px 9px; line-height:1.2;
   }
   .canal-card .selo-vivo{
-    position:absolute; bottom:8px; left:8px; display:flex; align-items:center; gap:6px;
+    display:flex; align-items:center; gap:6px;
     background:rgba(18,40,75,.88); color:#fff; font-size:12.5px; font-weight:900;
     padding:4px 11px; border-radius:999px;
   }
   .canal-card .selo-vivo.dormindo{background:rgba(90,107,140,.9)}
   .canal-card h3{
-    margin:10px 12px 0; font-family:"Baloo 2"; font-weight:800;
+    margin:8px 12px 0; font-family:"Baloo 2"; font-weight:800;
     font-size:21px; line-height:1.12; min-height:2.24em;
   }
   .canal-card .nome-canal{margin:2px 12px 0; font-size:13.5px; font-weight:800; color:#5a6b8c; line-height:1.25}
@@ -227,7 +227,7 @@
   .estado.dormindo{color:#8494b3}
   .estado.dormindo .dot{background:#b9c4da; animation:none}
   .canal-card .estrela{
-    position:absolute; top:8px; right:10px; z-index:2; font-size:24px; line-height:1;
+    margin-left:auto; font-size:22px; line-height:1;
     color:var(--sun); text-shadow:0 1px 0 var(--ink), 0 0 2px var(--ink);
   }
   .vazio{
@@ -299,6 +299,11 @@
     html{scroll-behavior:auto}
   }
   @media (max-width:1020px){ .dica-teclas{display:none} }
+  html{scrollbar-width:thin; scrollbar-color:var(--coral) #ffe9c9}
+  ::-webkit-scrollbar{width:12px; height:12px}
+  ::-webkit-scrollbar-track{background:#ffe9c9; border-left:2px solid var(--ink)}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--sun),var(--coral)); border:2px solid var(--ink); border-radius:999px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--coral)}
 </style>
 </head>
 <body>
@@ -653,11 +658,13 @@ function montaGrade(){
   $("canais").innerHTML = lista.length ? lista.map(c => `
     <button class="canal-card${atual && atual.n===c.n ? " selecionado":""}" style="--cor:${c.cor}"
             data-canal="${c.n}" aria-label="Canal ${c.n}, ${c.nome}, ${c.aoVivo ? "ao vivo" : "sem live agora"}">
-      ${favoritos.has(c.n) ? '<span class="estrela" aria-hidden="true">★</span>' : ""}
       <span class="foto">
         <img src="${c.foto || c.avatar}" alt="" loading="lazy" referrerpolicy="no-referrer">
+      </span>
+      <span class="selos">
         <span class="num">${c.n}</span>
         <span class="selo-vivo${c.aoVivo ? "" : " dormindo"}"><span class="dot"></span>${c.aoVivo ? "AO VIVO" : "dormindo"}</span>
+        ${favoritos.has(c.n) ? '<span class="estrela" aria-hidden="true">★</span>' : ""}
       </span>
       <h3>${c.nome}</h3>
     </button>`).join("")
